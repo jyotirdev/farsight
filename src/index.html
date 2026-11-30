@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; media-src https: http: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FarSight: open-source intelligence for the whole planet</title>
+<meta name="description" content="FarSight is open-source intelligence for the whole planet: earthquakes, storms, fires, satellites, nuclear sites, undersea cables and live cameras, all from public data.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="FarSight">
+<meta property="og:description" content="Open-source intelligence for the whole planet: what is happening on it right now, and where its economies, markets and currencies stand.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23000'/%3E%3Cg transform='translate(6.7 6.7) scale(.72)' fill='none'%3E%3Ccircle cx='24' cy='24' r='12' stroke='%23f5f5f7' stroke-width='4'/%3E%3Cpath d='M24 2.5V7M24 41v4.5M2.5 24H7M41 24h4.5' stroke='%23f5f5f7' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='3.6' fill='%23ff9f0a'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://earthquake.usgs.gov" crossorigin>
+<link rel="preconnect" href="https://eonet.gsfc.nasa.gov" crossorigin>
+<link rel="preconnect" href="https://celestrak.org" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://services.swpc.noaa.gov" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<!-- the name, drawn once and used wherever it appears: the outlines of Unbounded Black (SIL Open Font License 1.1), so there is no font to wait for -->
+<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="fwm" viewBox="0 0 811.8 100" overflow="visible"><path transform="scale(0.14045) translate(-74 700)" d="M74 0V-688H770V-517H321V-401H714V-230H321V0ZM869.0 0V-688H1116.0V0ZM1252.0 0V-688H1467.0L1807.0 -401Q1813.0 -396 1824.0 -386.0Q1835.0 -376 1847.0 -365.0Q1859.0 -354 1869.0 -345H1879.0Q1879.0 -359 1879.0 -382.5Q1879.0 -406 1879.0 -428V-688H2111.0V0H1898.0L1575.0 -271Q1554.0 -288 1530.5 -309.0Q1507.0 -330 1493.0 -343H1484.0Q1484.0 -329 1484.0 -303.5Q1484.0 -278 1484.0 -252V0ZM2181.0 0 2514.0 -688H2786.0L3119.0 0H2854.0L2813.0 -91H2476.0L2436.0 0ZM2551.0 -262H2738.0L2690.0 -378Q2687.0 -386 2682.0 -399.5Q2677.0 -413 2671.0 -430.0Q2665.0 -447 2659.5 -464.0Q2654.0 -481 2649.0 -495H2642.0Q2636.0 -478 2628.0 -456.0Q2620.0 -434 2612.5 -413.0Q2605.0 -392 2599.0 -378ZM3189.0 0V-688H3404.0L3744.0 -401Q3750.0 -396 3761.0 -386.0Q3772.0 -376 3784.0 -365.0Q3796.0 -354 3806.0 -345H3816.0Q3816.0 -359 3816.0 -382.5Q3816.0 -406 3816.0 -428V-688H4048.0V0H3835.0L3512.0 -271Q3491.0 -288 3467.5 -309.0Q3444.0 -330 3430.0 -343H3421.0Q3421.0 -329 3421.0 -303.5Q3421.0 -278 3421.0 -252V0ZM4597.0 12Q4448.0 12 4350.0 -28.5Q4252.0 -69 4203.5 -148.0Q4155.0 -227 4155.0 -344Q4155.0 -515 4268.0 -607.5Q4381.0 -700 4599.0 -700Q4719.0 -700 4810.0 -662.5Q4901.0 -625 4952.5 -558.5Q5004.0 -492 5004.0 -405H4764.0Q4764.0 -441 4743.0 -469.0Q4722.0 -497 4684.0 -513.0Q4646.0 -529 4595.0 -529Q4531.0 -529 4489.5 -506.0Q4448.0 -483 4428.5 -444.0Q4409.0 -405 4409.0 -357V-332Q4409.0 -286 4428.5 -246.5Q4448.0 -207 4488.0 -183.0Q4528.0 -159 4590.0 -159Q4647.0 -159 4687.5 -174.0Q4728.0 -189 4749.5 -216.0Q4771.0 -243 4771.0 -279H5004.0Q5004.0 -195 4955.5 -129.0Q4907.0 -63 4816.0 -25.5Q4725.0 12 4597.0 12ZM5111.0 0V-688H5846.0V-517H5359.0V-428H5779.0V-266H5359.0V-171H5854.0V0Z"/></symbol>
+<symbol id="wm" viewBox="0 0 930.9 100" overflow="visible"><path d="M0 98.3V1.7H97.8V25.7H34.7V42H89.9V66H34.7V98.3ZM92.6 98.3 139.3 1.7H177.5L224.3 98.3H187.1L181.3 85.5H134L128.4 98.3ZM144.5 61.5H170.8L164 45.2Q163.6 44.1 162.9 42.2Q162.2 40.3 161.4 37.9Q160.5 35.5 159.8 33.1Q159 30.8 158.3 28.8H157.3Q156.5 31.2 155.3 34.3Q154.2 37.4 153.2 40.3Q152.1 43.3 151.3 45.2ZM234.1 98.3V1.7H317.8Q328.7 1.7 335.9 6.2Q343.1 10.7 346.8 18Q350.4 25.3 350.4 33.7Q350.4 43.4 346.1 50.9Q341.9 58.4 333.6 62.9L352.7 98.3H313.5L298.9 68.1H268.8V98.3ZM268.8 44.1H305.6Q309.6 44.1 312.2 41.6Q314.9 39.2 314.9 34.8Q314.9 31.9 313.6 29.8Q312.4 27.8 310.3 26.8Q308.3 25.7 305.6 25.7H268.8ZM420.2 100Q407.7 100 396.9 98.5Q386.1 97.1 377.9 93.5Q369.8 89.9 365.2 83.5Q360.5 77.1 360.5 67.4Q360.5 67.1 360.5 66.6Q360.5 66.2 360.7 65.6H394.5Q394.4 66.2 394.4 66.6Q394.4 67.1 394.4 67.6Q394.4 71.8 397.2 74Q400 76.3 405.1 77Q410.1 77.8 416.7 77.8Q419.4 77.8 422.3 77.7Q425.1 77.7 427.9 77.3Q430.6 77 432.8 76.3Q435 75.6 436.3 74.4Q437.6 73.2 437.6 71.3Q437.6 68.8 434.5 67.4Q431.3 66 425.9 65.2Q420.5 64.5 413.8 63.8Q407.2 63.1 400 61.9Q392.8 60.8 386.2 58.8Q379.5 56.7 374.1 53.2Q368.7 49.7 365.5 44.2Q362.4 38.8 362.4 30.9Q362.4 22.5 366.8 16.6Q371.2 10.7 378.8 7Q386.4 3.4 396.2 1.7Q406 0 416.7 0Q427.7 0 437.3 1.6Q446.9 3.2 454.3 6.7Q461.7 10.3 465.9 15.9Q470.1 21.6 470.1 29.8V31.5H436.5V30.9Q436.5 28.1 434.7 25.9Q432.9 23.7 428.8 22.4Q424.7 21.1 418.1 21.1Q411.4 21.1 406.9 21.9Q402.4 22.8 400.2 24.2Q398 25.7 398 27.4Q398 29.9 401.2 31.3Q404.4 32.7 409.8 33.5Q415.2 34.3 421.8 35Q428.5 35.7 435.7 36.7Q442.8 37.8 449.5 39.7Q456.2 41.6 461.6 44.9Q467 48.3 470.2 53.5Q473.3 58.7 473.3 66.3Q473.3 78.2 466.4 85.7Q459.4 93.1 447.4 96.6Q435.4 100 420.2 100ZM487.1 98.3V1.7H521.8V98.3ZM595.6 100Q566.3 100 551.5 87.6Q536.8 75.3 536.8 50Q536.8 33.4 544.6 22.3Q552.4 11.2 567.1 5.6Q581.9 0 602.7 0Q615 0 625.9 2.3Q636.8 4.6 645.2 9.2Q653.5 13.8 658.2 20.6Q662.9 27.5 662.9 36.7H629.2Q629.2 33.7 627.2 31.3Q625.3 28.9 621.8 27.3Q618.3 25.7 613.8 24.9Q609.3 24 604.2 24Q596.2 24 590.2 25.6Q584.3 27.2 580.3 30.4Q576.3 33.6 574.3 38.1Q572.3 42.6 572.3 48.3V51.7Q572.3 60 575.6 65.4Q578.9 70.8 585.5 73.4Q592.1 76 602.1 76Q609.3 76 615.4 74.7Q621.6 73.5 625.4 70.9Q629.1 68.3 629.1 64.6V64H599.7V44.4H663.1V98.3H643.4L640.3 87.6Q634.7 91.7 627.9 94.5Q621.2 97.3 613.2 98.7Q605.2 100 595.6 100ZM681.3 98.3V1.7H716V36H767.6V1.7H802.2V98.3H767.6V62.5H716V98.3ZM855.2 98.3V28.2H814.2V1.7H930.9V28.2H889.9V98.3Z"/></symbol><symbol id="fig0" viewBox="0 -2 118.8 104"><path d="M59.5 101.7Q44.2 101.7 33.9 97.9Q23.6 94 17.6 87Q11.5 80 8.9 70.6Q6.3 61.1 6.3 49.9Q6.3 38.6 8.9 29.2Q11.5 19.7 17.5 12.7Q23.5 5.7 33.7 1.8Q44 -2 59.3 -2Q74.6 -2 84.9 1.8Q95.2 5.7 101.2 12.7Q107.3 19.7 109.9 29.2Q112.5 38.6 112.5 49.9Q112.5 61.1 109.9 70.6Q107.3 80 101.3 87Q95.3 94 85.1 97.9Q74.8 101.7 59.5 101.7ZM59.5 81.2Q66.9 81.2 71.1 78.1Q75.4 75.1 77.1 68.8Q78.9 62.5 78.9 53.1V46.2Q78.9 36.7 77.1 30.5Q75.4 24.3 71.1 21.4Q66.9 18.4 59.5 18.4Q52.2 18.4 47.9 21.4Q43.6 24.3 41.8 30.5Q39.9 36.7 39.9 46.2V53.1Q39.9 62.5 41.8 68.8Q43.6 75.1 47.9 78.1Q52.2 81.2 59.5 81.2Z"/></symbol><symbol id="fig1" viewBox="0 -2 118.8 104"><path d="M15.6 100V75.5H47.4V32.2H15.6V15.3Q24.2 14.9 34 12.5Q43.7 10.2 53.1 6.7Q62.4 3.2 69.5 -0.4H80V75.5H109V100Z"/></symbol><symbol id="fig2" viewBox="0 -2 118.8 104"><path d="M7 100V92.9Q7 85.7 10.7 79.9Q14.4 74.1 20.6 69.2Q26.7 64.3 33.8 59.9Q41 55.5 48 51.2Q55 46.8 61.2 43.3Q67.3 39.8 71.2 36.4Q75.1 32.9 75.1 29.2Q75.1 26.2 73.3 23.9Q71.6 21.6 67.8 20.3Q64 19 57.6 19Q51.9 19 47.9 20.7Q43.9 22.4 41.8 25.4Q39.7 28.4 39.7 32.2V35.1H7.4Q7.3 34.3 7.3 33.5Q7.3 32.7 7.3 31.9Q7.3 21.6 13.3 14Q19.2 6.4 31.2 2.2Q43.1 -2 61.1 -2Q72.3 -2 81.2 -0.1Q90.1 1.7 96.4 5.5Q102.8 9.3 106.1 15Q109.5 20.7 109.5 28.1Q109.5 35.1 105.5 41Q101.6 46.8 95.2 51.7Q88.8 56.6 81.3 60.6Q73.9 64.6 66.8 67.9Q64.7 68.8 62.2 70Q59.8 71.1 57.4 72.2Q55.1 73.3 53.5 74.2H110.8V100Z"/></symbol><symbol id="fig3" viewBox="0 -2 118.8 104"><path d="M59.6 101.7Q41.4 101.7 29.5 97.7Q17.6 93.7 12 87Q6.3 80.3 6.3 72.3V69.2H38V72Q38 76.1 42.8 78.6Q47.5 81.2 57.3 81.2Q68.8 81.2 73.5 77.7Q78.3 74.2 78.3 68.4Q78.3 65 76.4 62.8Q74.5 60.6 71.4 59.5Q68.4 58.5 64.7 58.5H50.1V39.4H61.8Q65.5 39.4 68.5 38.3Q71.6 37.2 73.5 35Q75.4 32.8 75.4 29.4Q75.4 26.4 73.4 23.8Q71.4 21.3 67.4 19.8Q63.4 18.2 57.3 18.2Q52.8 18.2 49.1 19.5Q45.3 20.8 43.1 23Q41 25.1 41 27.6V29.6H10.3V25.4Q10.3 17.8 16.2 11.6Q22 5.4 33.2 1.7Q44.3 -2 60.3 -2Q76.2 -2 87 1.5Q97.8 5.1 103.4 11.2Q108.9 17.3 108.9 25.2Q108.9 30.6 106.6 35.1Q104.2 39.5 100.1 42.6Q96.1 45.8 90.7 47.4V48Q101 50 106.8 56.5Q112.5 63 112.5 72.7Q112.5 80.8 106.9 87.3Q101.2 93.9 89.4 97.8Q77.7 101.7 59.6 101.7Z"/></symbol><symbol id="fig4" viewBox="0 -2 118.8 104"><path d="M67.1 100V80H5.7V56.6Q11.7 49.7 18.2 40.3Q24.8 30.9 30.7 20Q36.6 9 40.7 -2H75.7Q74.9 2.6 71.8 8.7Q68.7 14.9 64 21.6Q59.3 28.4 53.9 35.1Q48.4 41.7 42.9 47.4Q37.3 53.2 32.4 57.4H67.1V37.3Q69.4 34.7 72.2 30.9Q74.9 27.1 77.6 22.9Q80.2 18.7 82.3 14.7Q84.4 10.6 85.6 7.6H100V57.4H118.4V80H100V100Z"/></symbol><symbol id="fig5" viewBox="0 -2 118.8 104"><path d="M61.2 101.7Q43 101.7 30.7 97.4Q18.4 93.1 12.1 85.5Q5.8 77.8 5.8 67.6H37.6Q37.9 72 40.4 75.1Q42.9 78.1 47.3 79.7Q51.7 81.2 57.9 81.2Q64.3 81.2 68.9 79.5Q73.5 77.8 75.9 74.6Q78.4 71.3 78.4 66.5Q78.4 61.7 75.9 58.4Q73.5 55.1 68.9 53.4Q64.3 51.7 57.9 51.7Q53.5 51.7 49.9 52.6Q46.2 53.4 43.6 55Q41 56.6 39.4 59L11.2 55.8L16.5 -0.3H103.2V24.9H41.5L39.9 39.8Q42.3 38.3 46.6 36.8Q50.9 35.3 56.6 34.2Q62.4 33.1 69 33.1Q82.4 33.1 92.1 37Q101.9 41 107.2 48.5Q112.5 56.1 112.5 67.2Q112.5 77.1 106.3 84.9Q100 92.7 88.5 97.2Q77 101.7 61.2 101.7Z"/></symbol><symbol id="fig6" viewBox="0 -2 118.8 104"><path d="M60.5 101.7Q47.1 101.7 37 98.8Q26.8 95.8 20 89.7Q13.1 83.7 9.6 74.3Q6.1 65 6.1 52.3Q6.1 37.8 9.6 27.4Q13.1 17.1 20 10.6Q26.8 4.1 37 1Q47.1 -2 60.5 -2Q75.4 -2 86.6 1.8Q97.8 5.7 104.2 13.2Q110.5 20.7 110.5 31.8H78.7Q78.7 27.3 76.5 24.3Q74.2 21.3 70.2 19.8Q66.2 18.4 60.9 18.4Q52.6 18.4 48.2 21.2Q43.7 24.1 42.1 29.6Q40.4 35.1 40.4 43.6Q44.6 40.7 49.6 39Q54.7 37.3 59.8 36.7Q65 36 69.2 36Q81.6 36 91.7 39.5Q101.7 43 107.7 49.9Q113.7 56.7 113.7 66.8Q113.7 78 107.1 85.8Q100.6 93.6 88.6 97.7Q76.7 101.7 60.5 101.7ZM60.2 81.2Q66.3 81.2 70.8 79.7Q75.2 78.1 77.6 75.1Q80 72.2 80 67.8Q80 63.3 77.6 60.3Q75.2 57.4 70.8 55.9Q66.3 54.4 60.2 54.4Q54.2 54.4 49.8 55.9Q45.3 57.4 42.9 60.3Q40.5 63.3 40.5 67.8Q40.5 72.2 42.9 75.1Q45.3 78.1 49.8 79.7Q54.2 81.2 60.2 81.2Z"/></symbol><symbol id="fig7" viewBox="0 -2 118.8 104"><path d="M31.8 100Q31.8 89.7 34.8 79.7Q37.8 69.7 43.1 60.3Q48.4 50.9 55.7 42.1Q63 33.4 71.4 25.4H9.2V-0.3H114.9V13.6Q108 20.4 101.5 27.6Q94.9 34.8 89.2 42.3Q83.5 49.9 79.3 57.8Q75.1 65.7 72.7 74.1Q70.3 82.5 70.3 91.4V100Z"/></symbol><symbol id="fig8" viewBox="0 -2 118.8 104"><path d="M59.5 101.7Q42.9 101.7 30.5 98.4Q18.2 95 11.4 88.5Q4.7 81.9 4.7 72.4Q4.7 63.4 10.2 58Q15.7 52.6 24.6 49.1Q15.5 43.9 12.4 38.8Q9.3 33.8 9.3 27.6Q9.3 17.9 16 11.4Q22.7 4.8 34.2 1.4Q45.6 -2 59.5 -2Q73.5 -2 84.8 1.4Q96.2 4.8 102.9 11.4Q109.6 17.9 109.6 27.6Q109.6 33.8 106.6 38.8Q103.5 43.9 94.3 49.1Q103.4 52.6 108.8 58Q114.3 63.4 114.3 72.4Q114.3 81.9 107.5 88.5Q100.7 95 88.5 98.4Q76.2 101.7 59.5 101.7ZM59.5 81.2Q69.7 81.2 74.9 78.3Q80 75.4 80 70Q80 64.6 74.9 61.7Q69.7 58.7 59.5 58.7Q49.3 58.7 44.2 61.7Q39.1 64.6 39.1 70Q39.1 75.4 44.2 78.3Q49.3 81.2 59.5 81.2ZM59.5 39.1Q69.7 39.1 74.9 36.3Q80 33.5 80 28.7Q80 23.9 74.9 21.1Q69.7 18.4 59.5 18.4Q49.3 18.4 44.2 21.1Q39.1 23.9 39.1 28.7Q39.1 33.5 44.2 36.3Q49.3 39.1 59.5 39.1Z"/></symbol><symbol id="fig9" viewBox="0 -2 118.8 104"><path d="M58.2 101.7Q43.4 101.7 32.1 97.9Q20.8 94 14.5 86.5Q8.2 79 8.2 67.9H39.9Q39.9 72.4 42.2 75.4Q44.5 78.4 48.5 79.9Q52.5 81.3 57.7 81.3Q66 81.3 70.5 78.5Q74.9 75.7 76.6 70Q78.3 64.4 78.3 56.1Q74.2 59 69.1 60.7Q64 62.4 58.9 63Q53.8 63.7 49.4 63.7Q37 63.7 27 60.2Q16.9 56.7 10.9 49.8Q5 42.9 5 32.9Q5 21.7 11.5 13.9Q18.1 6.1 30 2Q42 -2 58.2 -2Q71.6 -2 81.7 0.9Q91.8 3.9 98.7 10Q105.5 16 109 25.4Q112.5 34.7 112.5 47.4Q112.5 62 109 72.3Q105.5 82.7 98.7 89.1Q91.8 95.6 81.7 98.7Q71.6 101.7 58.2 101.7ZM58.5 45.3Q64.6 45.3 69 43.8Q73.3 42.3 75.7 39.3Q78.1 36.3 78.1 31.9Q78.1 27.4 75.7 24.5Q73.3 21.6 69 20Q64.6 18.5 58.5 18.5Q52.5 18.5 48 20Q43.4 21.6 41 24.5Q38.6 27.4 38.6 31.9Q38.6 36.3 41 39.3Q43.4 42.3 47.9 43.8Q52.3 45.3 58.5 45.3Z"/></symbol><symbol id="figp" viewBox="0 -2 170.0 104"><path d="M38.8 100 114.1 -0.1H131.6L56.6 100ZM39.4 50.1Q28 50.1 21 46.7Q14 43.3 10.7 37.3Q7.4 31.3 7.4 24.1Q7.4 16.6 10.7 10.7Q14 4.8 21 1.4Q28 -2 39.4 -2Q50.7 -2 57.8 1.4Q64.9 4.8 68.1 10.7Q71.3 16.6 71.3 24.1Q71.3 31.3 68.1 37.3Q64.9 43.3 57.8 46.7Q50.7 50.1 39.4 50.1ZM39.4 37.9Q45.5 37.9 48 34.3Q50.6 30.8 50.6 25.5V22.6Q50.6 19.1 49.5 16.3Q48.4 13.4 45.9 11.8Q43.4 10.2 39.4 10.2Q33.2 10.2 30.7 13.8Q28.1 17.3 28.1 22.6V25.5Q28.1 30.8 30.7 34.3Q33.2 37.9 39.4 37.9ZM130.8 101.7Q119.4 101.7 112.4 98.3Q105.4 94.9 102.1 88.9Q98.8 82.9 98.8 75.7Q98.8 68.2 102.1 62.3Q105.4 56.4 112.5 53Q119.5 49.6 130.9 49.6Q142.3 49.6 149.3 53Q156.3 56.4 159.5 62.3Q162.7 68.2 162.7 75.7Q162.7 82.9 159.5 88.9Q156.3 94.9 149.2 98.3Q142.1 101.7 130.8 101.7ZM130.8 89.5Q136.9 89.5 139.4 85.9Q142 82.4 142 77.1V74.2Q142 70.7 140.9 67.9Q139.8 65.2 137.3 63.5Q134.8 61.8 130.8 61.8Q124.6 61.8 122.1 65.4Q119.5 69 119.5 74.2V77.1Q119.5 82.4 122.1 85.9Q124.6 89.5 130.8 89.5Z"/></symbol></svg>
+<div id="app" class="booting">
+  <canvas id="gl" aria-label="Globe showing live earthquakes, weather, satellites and news"></canvas>
+
+  <div id="overlay">
+    <div id="labels"></div>
+    <div class="reticle" id="reticle" data-off>
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="17" cy="17" r="12.5" opacity=".9"/><path d="M17 1v6M17 27v6M1 17h6M27 17h6" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="tour-ring" id="tour-ring" data-off><i></i><i></i><i></i></div>
+    <div class="tip" id="tip" data-off></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark" width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="12" stroke="#f5f5f7" stroke-width="4"/><path d="M24 2.5V7M24 41v4.5M2.5 24H7M41 24h4.5" stroke="#f5f5f7" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3.6" fill="#ff9f0a"/></svg>
+      <h1 class="wordmark"><span class="vh">FarSight</span><svg viewBox="0 0 930.9 100" aria-hidden="true"><use href="#wm"/></svg></h1>
+      <div class="mode" id="mode" role="group" aria-label="What the globe shows"><button data-fin="off" aria-pressed="true" title="The live planet: everything happening right now"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><ellipse cx="8" cy="8" rx="2.5" ry="5.8"/><path d="M2.2 8h11.6"/></svg>Live</button><button id="fin-go" data-fin="on" aria-pressed="false" title="Finance: the globe as a map of the world’s money (G)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l3.6-4 2.6 2.4L14 4.5"/><path d="M10.2 4.5H14v3.8"/></svg>Finance</button></div>
+    </div>
+    <div class="search glass" id="search">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="4.2"/><path d="M9.2 9.2 12.5 12.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search a place, satellite or radio station" autocomplete="off" spellcheck="false" aria-label="Search any place" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <i class="spin" aria-hidden="true"></i><kbd>/</kbd>
+      <div class="search-results glass" id="search-results" role="listbox" hidden></div>
+    </div>
+    <button class="clock" id="clock" aria-pressed="false"><span id="clock-date"></span><span class="mono" id="clock-time"></span></button>
+  </header>
+
+  <aside class="dock glass" id="dock" aria-label="Layers, events, news and sources">
+    <div class="tabs seg" role="tablist">
+      <button role="tab" data-tab="now">Now</button>
+      <button role="tab" data-tab="layers">Layers</button>
+      <button role="tab" data-tab="latest">Latest</button>
+      <button role="tab" data-tab="news">News</button>
+      <button role="tab" data-tab="guide">Guide</button>
+      <button role="tab" data-tab="sources">Sources</button>
+    </div>
+    <div class="tabpanel" id="tab-now" role="tabpanel" hidden></div>
+    <div class="tabpanel scroll" id="tab-layers" role="tabpanel"></div>
+    <div class="tabpanel scroll" id="tab-latest" role="tabpanel" hidden></div>
+    <div class="tabpanel scroll" id="tab-news" role="tabpanel" hidden></div>
+    <div class="tabpanel scroll" id="tab-guide" role="tabpanel" hidden></div>
+    <div class="tabpanel scroll" id="tab-sources" role="tabpanel" hidden></div>
+  </aside>
+
+  <aside class="inspector glass" id="inspector" aria-label="Details">
+    <div id="summary"></div>
+    <div id="detail" hidden></div>
+  </aside>
+
+  <div class="glass player" id="player" data-state="idle" hidden>
+    <button class="icon-btn play" id="pl-toggle" aria-label="Pause">
+      <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="1" fill="currentColor"/><rect x="8.3" y="2" width="3.2" height="10" rx="1" fill="currentColor"/></svg>
+      <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1L4.400 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+      <i class="spin dark"></i>
+    </button>
+    <button class="pl-info" id="pl-open" title="Show this station on the globe">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="pl-text"><b id="pl-title"></b><small id="pl-state"></small></span>
+    </button>
+    <input type="range" id="pl-vol" min="0" max="1" step="0.02" aria-label="Volume">
+    <button class="icon-btn" id="pl-scan" aria-pressed="false" aria-label="Scan: hop to a new station every 24 seconds" title="Scan: hop to a new station every 24 seconds"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3.2 11.6a6.2 6.2 0 0 1 0-7.2M12.8 4.400a6.200 6.200 0 0 1 0 7.200M5.400 9.900a3.300 3.300 0 0 1 0-3.800M10.600 6.100a3.300 3.300 0 0 1 0 3.800"/><circle cx="8" cy="8" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+    <button class="icon-btn" id="pl-shuffle" aria-label="Tune to a random station" title="Tune to a random station"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5h2.8c1.6 0 2.4.8 3.3 2.2l.8 1.6c.9 1.400 1.700 2.200 3.300 2.200h2.800M12.5 2.500l2 2-2 2M12.5 8.500l2 2-2 2M1.5 10.500h2.800c.8 0 1.400-.2 1.900-.6M9.800 5.100c.5-.4 1.100-.6 1.900-.6h2.800"/></svg></button>
+    <button class="icon-btn" id="pl-close" aria-label="Stop the radio" title="Stop the radio"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  </div>
+
+  <div class="glass viewctl" role="group" aria-label="View">
+    <button class="icon-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out (-)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8h9"/></svg></button>
+    <button class="icon-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+    <span class="sep"></span>
+    <button class="icon-btn" id="view-me" aria-label="Go to my area" title="Go to my area, roughly, from your internet connection"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.5 2.5 2.8 7.1l4.4 1.7 1.7 4.4z"/></svg><i class="spin"></i></button>
+    <button class="icon-btn" id="view-reset" aria-label="Reset view" title="Reset view (R)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.4 2.6v2.9h2.9"/></svg></button>
+    <button class="icon-btn" id="view-orbits" aria-label="Zoom out to see every orbit" title="Zoom out to see every orbit (O)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="2.2"/><ellipse cx="8" cy="8" rx="7" ry="3.2" transform="rotate(-28 8 8)"/></svg></button>
+    <button class="icon-btn" id="view-spin" aria-label="Spin the globe" title="Spin the globe (S)" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="5.6"/><ellipse cx="8" cy="8" rx="2.4" ry="5.6"/></svg></button>
+    <span class="sep"></span>
+    <button class="icon-btn" id="view-link" data-do="link" aria-label="Copy a link to this view" title="Copy a link to this view (L)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.9 9.1a2.5 2.5 0 0 0 3.5 0l2.1-2.1a2.5 2.5 0 0 0-3.5-3.5l-.8.8"/><path d="M9.1 6.9a2.5 2.5 0 0 0-3.5 0L3.5 9a2.5 2.5 0 0 0 3.5 3.5l.8-.8"/></svg></button>
+    <button class="icon-btn" id="view-shot" data-do="shot" aria-label="Save a picture of the globe" title="Save a picture of the globe (P)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 5.4h2.3l1-1.6h4.8l1 1.6h2.3v7.1H2.3z"/><circle cx="8" cy="8.8" r="2.2"/></svg></button>
+    <button class="icon-btn" id="view-cinema" data-do="cinema" aria-label="Hide the panels" title="Hide the panels (C)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V3.5H5M11 3.5h2.5V6M13.5 10v2.5H11M5 12.5H2.5V10"/></svg></button>
+    <span class="sep"></span>
+    <button class="icon-btn tour-go" id="dock-tour" data-act="tour" aria-label="Take the live tour" title="Take the live tour (T)"><span class="tour-disc" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.23 7.28A1.2 1.2 0 0 1 9.03 6.24L13.74 8.96A1.2 1.2 0 0 1 13.74 11.04L9.03 13.76A1.2 1.2 0 0 1 7.23 12.72Z" fill="currentColor"/></svg></span></button>
+  </div>
+
+  <div class="mode mode-pill glass" role="group" aria-label="What the globe shows"><button data-fin="off" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><ellipse cx="8" cy="8" rx="2.5" ry="5.8"/><path d="M2.2 8h11.6"/></svg>Live</button><button data-fin="on" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l3.6-4 2.6 2.4L14 4.5"/><path d="M10.2 4.5H14v3.8"/></svg>Finance</button></div>
+  <button class="glass tour-pill" data-act="tour" aria-label="Take the live tour"><span class="tour-disc" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.23 7.28A1.2 1.2 0 0 1 9.03 6.24L13.74 8.96A1.2 1.2 0 0 1 13.74 11.04L9.03 13.76A1.2 1.2 0 0 1 7.23 12.72Z" fill="currentColor"/></svg></span>Tour</button>
+
+  <div class="glass legend" id="legend" hidden></div>
+
+  <div class="banner" id="banner" hidden></div>
+  <div id="netbar" aria-hidden="true"></div>
+
+  <div class="tour-burst" id="tour-burst" aria-hidden="true"><i></i><i></i></div>
+  <div class="tour" id="tour" role="region" aria-label="Live tour" hidden>
+    <div class="tour-shade"></div>
+    <div class="tour-sweep" aria-hidden="true"><i id="tour-sweep"></i></div>
+    <header class="tour-top">
+      <svg class="mark" width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="12" stroke="#f5f5f7" stroke-width="4"/><path d="M24 2.5V7M24 41v4.5M2.5 24H7M41 24h4.5" stroke="#f5f5f7" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3.6" fill="#ff9f0a"/></svg>
+      <b class="wordmark"><span class="vh">FarSight</span><svg viewBox="0 0 930.9 100" aria-hidden="true"><use href="#wm"/></svg></b>
+      <span class="tour-state" aria-hidden="true"></span>
+      <dl class="tour-tele" aria-label="Where the camera is">
+        <div><dt>Altitude</dt><dd id="tt-alt"></dd></div>
+        <div class="tt-over"><dt>Over</dt><dd id="tt-pos"></dd></div>
+        <div><dt>Flown</dt><dd id="tt-km"></dd></div>
+        <div><dt>UTC</dt><dd id="tour-clock"></dd></div>
+      </dl>
+    </header>
+    <aside class="tour-side" aria-label="Everything on the globe, what is near this event, and what comes next">
+      <section><h3>Happening now</h3><ul class="tour-cats" id="tour-cats"></ul></section>
+      <section id="tour-near-box"><h3>Near this event</h3><ul class="tour-rows" id="tour-near"></ul></section>
+      <section><h3>Up next</h3><ol class="tour-rows" id="tour-queue"></ol></section>
+    </aside>
+    <article class="tour-cap" aria-live="polite">
+      <p class="tour-kick" id="tour-kick"></p>
+      <h2 id="tour-title"></h2>
+      <p class="tour-text" id="tour-text"></p>
+      <dl class="tour-facts" id="tour-facts"></dl>
+      <p class="tour-place" id="tour-place"></p>
+    </article>
+    <div class="tour-prog"><ol class="tour-dots" id="tour-dots"></ol><span class="mono" id="tour-count"></span></div>
+    <div class="glass tour-ctl" role="group" aria-label="Tour controls">
+      <button class="icon-btn" id="tour-prev" aria-label="Previous stop" title="Previous stop (left arrow)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button class="icon-btn" id="tour-play" data-state="playing" aria-label="Pause the tour"><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3.2" width="2.6" height="9.6" rx=".8"/><rect x="9.4" y="3.2" width="2.6" height="9.6" rx=".8"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.6v8.8a.6.6 0 0 0 .92.5l6.7-4.4a.6.6 0 0 0 0-1L4.92 2.1A.6.6 0 0 0 4 2.6z"/></svg></button>
+      <button class="icon-btn" id="tour-next" aria-label="Next stop" title="Next stop (right arrow)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <span class="sep"></span>
+      <button class="tour-pace" id="tour-pace" aria-label="Change the pace of the tour"></button>
+      <button class="icon-btn" id="tour-music" data-state="off" aria-pressed="false" aria-label="Turn the music on"><svg class="i-on" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2h2.300L8 3.500v9L4.800 9.800H2.500z"/><path d="M10.600 5.800a3.200 3.200 0 0 1 0 4.400M12.500 4a5.700 5.700 0 0 1 0 8"/></svg><svg class="i-off" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2h2.300L8 3.500v9L4.800 9.800H2.500z"/><path d="M10.800 6.300l3.200 3.400M14 6.300l-3.200 3.400"/></svg></button>
+      <button class="icon-btn" id="tour-full" aria-label="Fill the screen" title="Fill the screen (F)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+      <button class="icon-btn" id="tour-exit" aria-label="End the tour" title="End the tour (Esc)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+    </div>
+  </div>
+
+  <div class="boot" id="boot" role="dialog" aria-label="Loading FarSight">
+    <div class="bt-mark" id="bt-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="12" stroke="#f5f5f7" stroke-width="4"/><circle cx="24" cy="24" r="3.6" fill="#ff9f0a"/></svg><svg viewBox="0 0 48 48" fill="none"><path d="M24 2.5V7M24 41v4.5M2.5 24H7M41 24h4.5" stroke="#f5f5f7" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="boot-title" aria-hidden="true">
+      <div class="bt-word">
+        <svg class="bt-line" viewBox="-2 -2 934.9 104"><use href="#wm" width="930.9" height="100"/></svg>
+        <div class="bt-ink" id="bt-ink"><i id="bt-fill"></i><i class="bt-sheen" id="bt-sheen"></i></div>
+        <div class="bt-sight" id="bt-sight"></div>
+      </div>
+      <div class="bt-rule"><i id="bt-done"></i><b id="bt-dot"></b></div>
+      <div class="bt-meta"><p class="bt-tag">Open-source intelligence for the whole planet</p><p class="bt-count"><b id="bo-pct"></b><i><svg viewBox="0 -2 170 104"><use href="#figp"/></svg></i></p></div>
+      <ul class="bt-stats" id="bo-stats"></ul>
+    </div>
+    <p class="boot-corner bl" aria-hidden="true"><i></i><span id="bo-phase">Forming the continents</span><b class="mono" id="bo-time">0:00</b><span class="more" id="bo-now"></span></p>
+    <p class="boot-corner br" aria-hidden="true"><span><span class="mono" id="bo-count">0 of 0</span> feeds in</span><span class="more"><span class="mono" id="bo-things">0</span> things on the globe</span></p>
+    <ol class="boot-log" id="bo-log" aria-hidden="true"></ol>
+    <ul class="boot-log live" id="bo-live" aria-hidden="true"></ul>
+    <div class="boot-foot">
+      <p class="vh" id="boot-now" aria-live="polite">Starting…</p>
+      <button class="btn" id="boot-go">Skip and start exploring</button>
+    </div>
+  </div>
+
+  <aside class="dock glass fin" id="fin" aria-label="Finance" hidden></aside>
+  <aside class="glass fin fin2" id="fin2" aria-label="Markets and money" hidden></aside>
+  <div class="fin-tape" id="fin-tape" aria-hidden="true" hidden></div>
+  <div class="fin-intro" id="fin-intro" aria-hidden="true" hidden>
+    <i class="fin-bloom"></i><i class="fin-bar top"></i><i class="fin-bar bottom"></i>
+    <div class="fin-title"><div class="fin-word"><svg class="fin-line" viewBox="-2 -2 815.8 104"><use href="#fwm" width="811.8" height="100"/></svg><div class="fin-ink" id="fin-ink"><span></span><span class="fin-sheen"></span></div></div><span class="fin-rule"><span></span></span><small>The world’s money, as it stands today</small></div>
+    <div class="fin-counts"><div><b>0</b><i>economies</i></div><div><b>0</b><i>stock exchanges</i></div><div><b>0</b><i>currencies</i></div></div>
+  </div>
+  <div class="cine" id="cine" aria-hidden="true">
+    <div class="cine-cap"><svg class="cine-mark" viewBox="0 0 930.9 100"><use href="#wm"/></svg><span class="mono" id="cine-time"></span><span id="cine-what"></span></div>
+    <div class="cine-ctl glass"><button class="btn" data-do="link">Copy link</button><button class="btn" data-do="shot">Save picture</button><button class="btn" data-do="full">Full screen</button><button class="btn" data-do="cinema">Show the panels <kbd>Esc</kbd></button></div>
+  </div>
+  <button class="sheet-grab" id="sheet-grab" aria-label="Make this panel taller" aria-expanded="false"><i aria-hidden="true"></i></button>
+  <div class="toast glass" id="toast" role="status" aria-live="polite" data-off></div>
+  <div class="cue" id="cue" aria-hidden="true" data-off></div>
+
+  <footer class="statusbar">
+    <button id="src-summary" title="Show every data source"></button>
+    <div class="mini" id="boot-mini" hidden></div>
+    <div class="cursor mono" id="cursor"></div>
+    <div class="help">Drag to turn, scroll to zoom, click a marker or any place</div>
+  </footer>
+  <audio id="radio" preload="none"></audio>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script>
+(function () {
+'use strict';
+/*__JS__*/
+})();
+</script>
+</body>
+</html>
