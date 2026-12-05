@@ -358,6 +358,8 @@ const LAYERS = {
     about: 'Every wind farm of 300 megawatts or more, on land and at sea, and the biggest being built, from Global Energy Monitor.' },
   lng:       { g: 'infra', name: 'LNG terminals', one: 'LNG terminal', color: '#f7b6ff', shape: 2, off: true,
     about: 'The ports where natural gas is chilled into a liquid and loaded onto tankers, and the ports that take it off them, from Global Energy Monitor. A faint diamond is still being built.' },
+  airports:  { g: 'infra', name: 'Airports', one: 'Airport', color: '#a8b8ff', shape: 5, off: true,
+    about: 'The world’s large airports with scheduled flights: the hubs, and the main airport of most smaller countries and islands, as OurAirports lists them. The bigger the star, the longer its longest runway.' },
   pipes:     { g: 'infra', name: 'Gas pipelines', color: '#e2a03f', line: true, off: true,
     about: 'The long-distance pipelines that carry natural gas across countries and under seas: every one of 200 km or more, as mapped by Global Energy Monitor. Fainter lines are being built or standing idle. Click a pipeline for its length and what it can carry.' },
   cables:    { g: 'infra', name: 'Undersea internet cables', color: '#6fd6e8', line: true,
@@ -462,6 +464,24 @@ const OVERLAYS = [
     text: 'What banks and other lenders have lent to households and businesses, set against the size of the economy. A measure of how deep the financial system runs.' },
   { id: 'eco-tax', g: 'Economy', grp: 'Buffers', short: 'Tax', name: 'Tax take', eco: 'tax', scale: [5, 35, 'lin'], ramp: 'seq', ends: ['5% of the economy', '35%'],
     text: 'What central government collects in tax, as a share of the economy.' },
+  { id: 'eco-exports', g: 'Economy', grp: 'Trade and flows', short: 'Exports', name: 'Exports', eco: 'exports', scale: [10, 100, 'lin'], ramp: 'seq', ends: ['Sells little abroad', 'Sells as much as it makes'],
+    text: 'Goods and services sold to other countries in a year, set against the size of the economy. Small trading hubs can pass 100%, because goods pass through them on the way elsewhere.' },
+  { id: 'eco-hightech', g: 'Economy', grp: 'Trade and flows', short: 'High tech', name: 'High-technology exports', eco: 'hightech', scale: [0, 45, 'lin'], ramp: 'seq', ends: ['None', '45% of factory exports'],
+    text: 'The share of manufactured exports that is high technology: aircraft, computers, medicines, scientific instruments and electrical machinery.' },
+  { id: 'eco-industry', g: 'Economy', grp: 'Makeup', short: 'Industry', name: 'Industry', eco: 'industry', scale: [10, 45, 'lin'], ramp: 'seq', ends: ['10% of the economy', '45%'],
+    text: 'How much of the economy is industry: mining, manufacturing, construction, electricity, water and gas.' },
+  { id: 'eco-farming', g: 'Economy', grp: 'Makeup', short: 'Farming', name: 'Farming', eco: 'farming', scale: [0, 33, 'lin'], ramp: 'seq', ends: ['Almost none', 'A third of the economy'],
+    text: 'How much of the economy is farming, forestry and fishing. It is largest where incomes are lowest.' },
+  { id: 'eco-services', g: 'Economy', grp: 'Makeup', short: 'Services', name: 'Services', eco: 'services', scale: [35, 80, 'lin'], ramp: 'seq', ends: ['35% of the economy', '80%'],
+    text: 'How much of the economy is services: shops, transport, banking, schools, health care, government and everything else that is not grown, dug up or made.' },
+  { id: 'eco-rents', g: 'Economy', grp: 'Makeup', short: 'Resources', name: 'Natural resources', eco: 'rents', scale: [0, 30, 'lin'], ramp: 'heat', ends: ['None', '30% of the economy'],
+    text: 'What oil, gas, coal, minerals and timber bring in beyond the cost of getting them out, set against the size of the economy. A high figure means the country lives largely on what is under its ground.' },
+  { id: 'eco-govt', g: 'Economy', grp: 'Spending', short: 'Government', name: 'Government spending', eco: 'govt', scale: [6, 32, 'lin'], ramp: 'seq', ends: ['6% of the economy', '32%'],
+    text: 'What government spends in a year on running the country, from wages to supplies, set against the size of the economy. It leaves out pensions and other payments passed straight on to people.' },
+  { id: 'eco-military', g: 'Economy', grp: 'Spending', short: 'Military', name: 'Military spending', eco: 'military', scale: [0.5, 6, 'lin'], ramp: 'heat', ends: ['Under 1% of the economy', '6% or more'],
+    text: 'What the country spends on its armed forces in a year, set against the size of its economy. The figures are the Stockholm International Peace Research Institute’s.' },
+  { id: 'eco-research', g: 'Economy', grp: 'Spending', short: 'Research', name: 'Research spending', eco: 'research', scale: [0.1, 3.5, 'lin'], ramp: 'seq', ends: ['Almost none', '3.5% of the economy'],
+    text: 'What is spent on research and development in a year by business, government and universities together, set against the size of the economy.' },
   /* People, how they live, and the planet: drawn the same way from the World Bank's figures, but not part of Finance mode. */
   { id: 'wb-people', g: 'People', short: 'Population', name: 'Population', eco: 'people', scale: [3e5, 1.5e9, 'log'], ramp: 'seq', ends: ['300,000 people', '1.5 billion'],
     text: 'How many people live in each country. India and China between them hold more than a third of the world.' },
@@ -493,12 +513,18 @@ const OVERLAYS = [
     text: 'The share of people who have electricity at home.' },
   { id: 'wb-net', g: 'Health and living', short: 'Internet', name: 'People using the internet', eco: 'net', scale: [5, 100, 'lin'], ramp: 'seq', ends: ['5% of people', 'Everyone'],
     text: 'The share of people who have used the internet in the past three months, on any device.' },
+  { id: 'wb-mobile', g: 'Health and living', short: 'Mobile phones', name: 'Mobile phones', eco: 'mobile', scale: [50, 180, 'lin'], ramp: 'seq', ends: ['50 lines per 100 people', '180'],
+    text: 'Mobile subscriptions for every 100 people. It passes 100 where many people keep more than one line.' },
+  { id: 'wb-homicide', g: 'Health and living', short: 'Violence', name: 'Killings', eco: 'homicide', scale: [0.3, 40, 'log'], ramp: 'heat', ends: ['Under 1 a year per 100,000 people', '40 or more'],
+    text: 'People deliberately killed in a year for every 100,000 who live there, as each country reports it to the United Nations.' },
   { id: 'wb-carbon', g: 'Planet', short: 'Carbon dioxide', name: 'Carbon dioxide per person', eco: 'carbon', scale: [0.1, 20, 'log'], ramp: 'heat', ends: ['0.1 tonnes a year', '20 tonnes'],
     text: 'Carbon dioxide from burning fuel and from industry in a year, divided by the number of people. It leaves out the gas given off or taken up by forests and farmland.' },
   { id: 'wb-renew', g: 'Planet', short: 'Renewable energy', name: 'Renewable energy', eco: 'renew', scale: [0, 90, 'lin'], ramp: 'seq', ends: ['None', '90% of energy used'],
     text: 'The share of all the energy people use that comes from water, wind, sun, heat from the ground and things that grow, firewood included. That is why some of the poorest countries score highest.' },
   { id: 'wb-forest', g: 'Planet', short: 'Forest', name: 'Forest', eco: 'forest', scale: [0, 90, 'lin'], ramp: 'seq', ends: ['No forest', '90% of the land'],
     text: 'The share of each country’s land that is under trees, natural or planted.' },
+  { id: 'wb-protected', g: 'Planet', short: 'Protected land', name: 'Protected land', eco: 'protected', scale: [0, 42, 'lin'], ramp: 'seq', ends: ['None', '42% of the land'],
+    text: 'The share of the land set aside by law as parks, reserves and other protected areas.' },
   { id: 'wb-air', g: 'Planet', short: 'Dirty air', name: 'Fine particles in the air', eco: 'air', scale: [5, 70, 'lin'], ramp: 'heat', ends: ['5 µg/m³, clean', '70'],
     text: 'Fine particles in the air a typical person breathes, averaged over a year, in micrograms per cubic metre. The World Health Organization’s guideline is 5.' }
 ];
@@ -510,7 +536,7 @@ const EVENT_KEYS = ['fires', 'storms', 'volcanoes', 'ice', 'other'];
 const SAT_KEYS = Object.keys(LAYERS).filter(k => LAYERS[k].sat);
 const DENSE = { starlink: 1, constel: 1, sats: 1, debris: 1, rockets: 1, dead: 1 };
 const JUNK = { debris: 1, rockets: 1, dead: 1 };                                   /* loaded on request, not with the active catalogue */          /* too crowded to click through when they sit over the globe */
-const PICK_ORDER = ['stations', 'dsn', 'launches', 'storms', 'volcanoes', 'alerts', 'warnings', 'news', 'quakes', 'fires', 'fireballs', 'ice', 'other', 'markets', 'nuclear', 'lng', 'hydro', 'coal', 'gas', 'solar', 'wind', 'wildlife', 'sounds', 'cities', 'radio', 'cams', 'nav', 'geo', 'hotspots', 'constel', 'sats', 'starlink', 'rockets', 'dead', 'debris'];
+const PICK_ORDER = ['stations', 'dsn', 'launches', 'storms', 'volcanoes', 'alerts', 'warnings', 'news', 'quakes', 'fires', 'fireballs', 'ice', 'other', 'markets', 'nuclear', 'airports', 'lng', 'hydro', 'coal', 'gas', 'solar', 'wind', 'wildlife', 'sounds', 'cities', 'radio', 'cams', 'nav', 'geo', 'hotspots', 'constel', 'sats', 'starlink', 'rockets', 'dead', 'debris'];
 
 const SWATCH_AS = { pastlaunch: 'launches', mostread: 'news' };
 function swatch(key) {

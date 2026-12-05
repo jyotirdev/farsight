@@ -27,6 +27,13 @@ This is a good-faith summary, not legal advice. If you plan to reuse any of this
 - **Licence:** [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Recommended citations: "Global Integrated Power Tracker, Global Energy Monitor, April 2025 release" and "Global Gas Infrastructure Tracker, Global Energy Monitor, May 2025 release".
 - **What that asks of you:** credit Global Energy Monitor and say that the data was changed, as above. These are not the newest editions: see `data/README.md` for how to bring them up to date.
 
+### Airports
+
+- **Files:** `data/airports.csv`, `assets/airports.json`, and the copy embedded in `index.html`.
+- **Origin:** [OurAirports](https://ourairports.com/data/), as published on 4 December 2026: the large airports with scheduled flights, with their codes, positions, heights and runways. Cut down and repacked by `tools/make-airports.py`.
+- **Licence:** public domain. OurAirports releases its data with no restrictions and no guarantee of accuracy.
+- **What that asks of you:** nothing. The credit is given because it is due.
+
 ### Country shapes and country figures
 
 - **Files:** `data/world.json`, `assets/world.json` (shapes); `data/economy.csv`, `assets/economy.json` (figures).

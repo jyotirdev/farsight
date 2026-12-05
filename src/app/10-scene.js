@@ -519,12 +519,23 @@ function resize() {
   if (typeof onResize === 'function') onResize();
 }
 
+/* The controls do not turn the globe all at once: each frame's turn goes into a reserve that is paid out over the frames
+   after it, which is what makes a drag glide to rest. A move to an exact place has to empty that reserve first, or the globe
+   would settle a little past where it was sent (several degrees, after a slow frame rate has built the reserve up). */
+const turnKeep = new THREE.Vector3();
+function dropTurn() {
+  const spin = controls.autoRotate;
+  turnKeep.copy(camera.position);
+  controls.autoRotate = false; controls.enableDamping = false; controls.update();      /* without damping, one update spends the whole reserve */
+  controls.enableDamping = true; controls.autoRotate = spin; camera.position.copy(turnKeep);
+}
+
 /* smooth camera moves in lat/lon so north always stays up */
 let fly = null;
 function flyTo(lat, lon, dist, keepSpin) {
+  if (!keepSpin) { setSpin(false); dropTurn(); }
   const c = camLL();
   const d1 = clamp(dist == null ? Math.min(c.dist, view.fit) : dist, controls.minDistance, controls.maxDistance);
-  if (!keepSpin) setSpin(false);
   lat = clamp(lat, -84, 84); zoomTarget = d1;
   if (reduceMotion) { ll(lat, lon, d1, camera.position); return; }
   const dLon = wrapLon(lon - c.lon), dLat = lat - c.lat;

@@ -26,5 +26,9 @@ const ASSET = {
      pipes: name, state (0 running, 1 being built, 2 idle), first year, km, billion cubic metres a year, countries, routes packed like the cables', wiki page.
      lng: name, latitude, longitude, export (1), million tonnes a year running, being built, first year, country, wiki page.
      countries and kinds are the lists those numbers point into; ends are the usual endings of names, packed as "~" and "^". */
-  energy: __ENERGY__
+  energy: __ENERGY__,
+  /* Airports: the large airports with scheduled flights, from OurAirports (tools/make-airports.py). Public domain.
+     One row per airport: name, latitude, longitude, height in metres, country, town, ticket code, OurAirports id (nearly always the pilots' code),
+     open runways, the longest in metres, then the pilots' code when it differs. countries and ends work as they do for energy. */
+  airports: __AIRPORTS__
 };

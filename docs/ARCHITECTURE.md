@@ -34,7 +34,9 @@ The number at the start of each script's name sets the order. Later files may us
 | `82-infra.js` | Undersea cables and nuclear facilities, and the route drawing and clicking they share with the pipelines |
 | `83-cams.js` | Live cameras and the viewer in their card |
 | `84-energy.js` | Power stations by fuel, LNG terminals and gas pipelines, unpacked from the embedded list the first time each is switched on |
+| `84-hubs.js` | The large airports, unpacked from the embedded OurAirports list the first time the layer is switched on |
 | `85-more.js` | Deep space antennas, US weather warnings, recent launches, most read |
+| `85-trend.js` | Over the years: the measure on the globe as a line for the country whose card is open, asked of the World Bank one country and one measure at a time |
 | `86-open.js` | The loading screen (a title card over the planet as a horizon) and the moment the planet goes live |
 | `87-music.js` | Tour music, generated with Web Audio, and the steps that get it ready ahead of time |
 | `88-tour.js` | Tour mode: route, camera, captions, controls, and the hand-over from the turning globe |

@@ -12,6 +12,7 @@ node --check .build/app.check.js    # syntax check of the joined program
 python3 -m http.server 8080         # serve locally at http://localhost:8080
 python3 tools/make-data.py          # rebuild assets/cables.json and assets/nuclear.json from data/
 python3 tools/make-energy.py        # rebuild assets/energy.json from the extracts in data/ (add --from DIR to start again from Global Energy Monitor's files)
+python3 tools/make-airports.py      # rebuild assets/airports.json from data/airports.csv (add --from DIR to start again from OurAirports' files)
 python3 tools/make-stars.py         # rebuild assets/stars.b64 from data/stars.csv
 python3 tools/make-world.py         # rebuild assets/world.json (country shapes) from data/world.json
 python3 tools/make-economy.py       # rebuild assets/economy.json (built-in World Bank figures) from data/economy.csv
@@ -76,14 +77,15 @@ node tests/smoke.js ok readme && python3 tools/readme-shots.py   # retake the pi
 | `src/app/35-sky.js` | The real stars, the five planets, the Moon and the Sun's glare; the Moon's and the planets' cards; `seeSky`, the camera move that brings one into view |
 | `src/app/40` … `85` | Feed loaders, one file per family. `50-space.js` also holds `celestrak` (the only way to ask CelesTrak for anything) and `stationPasses` |
 | `src/app/81-views.js` | The NASA satellite views: which days to fetch, fallbacks, the recolouring (`OVER_TONE`), the legend and the sharper zoom window. The list of views is `OVERLAYS` in `00-core.js` |
-| `src/app/82-infra.js`, `83-cams.js`, `84-energy.js` | Cables and nuclear sites; live cameras; power stations, gas pipelines and LNG terminals |
+| `src/app/82-infra.js`, `83-cams.js`, `84-energy.js`, `84-hubs.js` | Cables and nuclear sites; live cameras; power stations, gas pipelines and LNG terminals; airports |
 | `src/app/85-finance.js` | Money: the economy maps (drawn here from country shapes and World Bank figures), exchange rates with their backups and checks, the stock exchanges, and Finance mode: its opening and music, its two panels (`finMeasure`, `finWorld`, `finMarkets`, `finMoney`, written by `financePaint`) and a country's whole sheet (`ecoProfile`). Also the country maps that are not about money (`WORLD_VIEWS`) and a country in numbers (`worldProfile`) |
+| `src/app/85-trend.js` | Over the years: a country's figure for the measure on the globe, year by year (`trendSync` is called whenever a card or the map changes) |
 | `src/app/86-open.js`, `87-music.js`, `88-tour.js` | Loading screen and going live, tour music, tour mode |
 | `src/app/89-cinema.js` | Cinema mode, saving a picture, the link to a view, keyboard shortcuts |
 | `src/app/90-main.js` | Wiring, scheduler (`sched`), start-up steps (`BOOT`), frame loop |
 | `src/index.html` (`#wm`), `docs/brand/` | The wordmark, drawn as outlines and reused wherever the name appears; the mark, icon and banner |
 | `assets/`, `data/` | Embedded map data, and the raw files it is built from |
-| `tools/` | `build.js` (the build), `make-data.py` (cables and reactors), `make-energy.py` (power stations and pipelines), `make-stars.py` (the star catalogue), `make-world.py` and `make-economy.py` (country shapes and the built-in World Bank figures), `make-sky-ref.py` (writes `tests/sky-ref.json` with PyEphem), `landmask.js` and `fill-pole.py` (the land dots and the South Pole), `readme-shots.py` (the pictures in `README.md`) |
+| `tools/` | `build.js` (the build), `make-data.py` (cables and reactors), `make-energy.py` (power stations and pipelines), `make-airports.py` (airports), `make-stars.py` (the star catalogue), `make-world.py` and `make-economy.py` (country shapes and the built-in World Bank figures), `make-sky-ref.py` (writes `tests/sky-ref.json` with PyEphem), `landmask.js` and `fill-pole.py` (the land dots and the South Pole), `readme-shots.py` (the pictures in `README.md`) |
 | `tests/smoke.js`, `tests/gibs-standin.js`, `tests/tones.js`, `tests/sky-ref.json` | Headless tests with stand-in feeds; the stand-in for NASA's image service; the recolouring check; PyEphem's answers for the sky test |
 
 Adding a layer is described step by step in `CONTRIBUTING.md`.

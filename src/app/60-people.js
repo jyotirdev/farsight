@@ -394,6 +394,11 @@ function loadPlace(it) {
     for (const x of layers.nuclear.items) { if (x.wd || Math.abs(x.lat - it.lat) > 5) continue; const d = gcKm(it.lat, it.lon, x.lat, x.lon); if (d < bk) { bk = d; bs = x; } }
     if (bs) near.push(row(bs, esc(bs.title), esc(nukeCounts(bs)), 'Nearest nuclear power station, ' + num(bk) + ' km away'));
   }
+  if (layers.airports.on) {
+    let ba = null, bk = 400;
+    for (const x of layers.airports.items) { if (Math.abs(x.lat - it.lat) > 4) continue; const d = gcKm(it.lat, it.lon, x.lat, x.lon); if (d < bk) { bk = d; ba = x; } }
+    if (ba) near.push(row(ba, esc(ba.title), esc(ba.iata + ', ' + [ba.town, ba.country].filter(Boolean).join(', ')), 'Nearest large airport, ' + num(bk) + ' km away'));
+  }
   placeMore(it, near, land); placeAbout(it);
   slot(it, 'pnear', near.length ? '<h3>Around here</h3>' + near.join('') : '');
   if (land) getJSON(WIKI + '&action=query&list=geosearch&gsradius=10000&gslimit=7&gscoord=' + it.lat.toFixed(4) + '%7C' + it.lon.toFixed(4), 15000).then(d => {
@@ -467,6 +472,11 @@ const SEARCH_ACTS = [
     state.infra = [];
     if (ql.length >= 3) {
       if (layers.nuclear.on) for (const x of layers.nuclear.items) { if (x.title.toLowerCase().includes(ql)) { state.infra.push({ name: x.title, sub: [x.kind, x.country].filter(Boolean).join(', '), item: x, sw: 'nuclear' }); if (state.infra.length >= 3) break; } }
+      if (layers.airports.on && state.infra.length < 5) {                  /* an airport by its code first, then by its name or its town */
+        const code = q.trim().toUpperCase(), hit = layers.airports.items.filter(x => x.iata === code || x.icao === code);
+        for (const x of layers.airports.items) { if (hit.length >= 3) break; if (!hit.includes(x) && (x.title.toLowerCase().includes(ql) || x.town.toLowerCase().startsWith(ql))) hit.push(x); }
+        for (const x of hit) state.infra.push({ name: x.title, sub: 'Airport, ' + [x.town, x.country].filter(Boolean).join(', ') + ' (' + x.iata + ')', item: x, sw: 'airports' });
+      }
       for (const key of Object.keys(ENERGY).concat('lng')) if (layers[key].on && state.infra.length < 5) { let n = 0; for (const x of layers[key].items) { if (x.title.toLowerCase().includes(ql)) { state.infra.push({ name: x.title, sub: x.kind + ', ' + x.country, item: x, sw: key }); if (++n >= 2) break; } } }
       if (isOn('pipes')) { let n = 0; for (const x of pipes.list) { if (x.title.toLowerCase().includes(ql)) { state.infra.push({ name: x.title, sub: 'Gas pipeline, ' + num(x.km) + ' km', item: x, sw: 'pipes' }); if (++n >= 2) break; } } }
       if (isOn('cables')) { let n = 0; for (const x of cables.list) { if (x.title.toLowerCase().includes(ql)) { state.infra.push({ name: x.title, sub: 'Undersea cable' + (x.year ? ', ' + (x.planned ? 'planned for ' : 'since ') + x.year : ''), item: x, sw: 'cables' }); if (++n >= 3) break; } } }

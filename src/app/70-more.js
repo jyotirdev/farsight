@@ -167,6 +167,7 @@ function loadCountry(it, cc, name) {
   slot(it, 'pcountry', '<h3>Country</h3><div class="country"><img class="flag" src="https://flagcdn.com/w80/' + esc(cc.toLowerCase()) + '.png" alt="" loading="lazy"><span><b>' + esc(name || cc) + '</b><small ' + slotAttr('cregion') + '>' + SK(130) + '</small></span></div>' +
     kv([['Capital', SK(80), slotAttr('ccap')], ['Population', SK(90), slotAttr('cpop')], ['Income per person', SK(110), slotAttr('cgdp')], ['Life expectancy', SK(70), slotAttr('clife')], ...(finance.on ? [] : ecoRows(cc)),
       cur ? ['Currency', SK(140), slotAttr('cfx')] : null, ['Next public holiday', SK(150), slotAttr('chol')]]) + (finance.on ? '' : worldProfile(cc, name || (lands.by[cc] || {}).name || cc)));      /* in Finance mode the card already leads with the country's whole sheet */
+  trendSync();
   if (info[0]) {
     setStatus('stats', 'load');
     getJSON('https://statisticsoftheworld.com/api/v1/countries/' + info[0], 20000).then(d => {

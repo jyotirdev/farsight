@@ -170,7 +170,7 @@ function explain(it) {
     case 'debris': case 'rockets': return junkStory(it) + (it.rec ? ' ' + orbitWord(it.rec) : '');
     case 'nuclear': return nukeExplain(it);
     case 'sounds': return 'A recording uploaded to iNaturalist and identified by its community. You will hear static while it loads.';
-    default: return SAT_KEYS.includes(it.layer) ? L.about + (it.rec ? ' ' + orbitWord(it.rec) : '') : L ? L.about : it.explain || '';
+    default: return SAT_KEYS.includes(it.layer) ? L.about + (it.rec ? ' ' + orbitWord(it.rec) : '') : it.explain || (L ? L.about : '');
   }
 }
 function renderGuide() {
@@ -425,6 +425,7 @@ function renderDetail() {
     '<div class="scroll"><div class="insp-title">' + d.title + '</div>' + (explain(it) ? '<p class="explain">' + esc(explain(it)) + '</p>' : '') + (d.rows.filter(Boolean).length ? kv(d.rows) : '') + (d.extra || '') + (d.actions ? '<div class="insp-actions">' + d.actions + '</div>' : '') + '</div>';
   if (it.layer === 'radio' || it.layer === 'sounds') paintRadio();
   refreshLive();
+  trendSync();
 }
 
 /* ---------- "Right now" summary ---------- */

@@ -23,7 +23,9 @@ WANTED = [('income', 'NY.GDP.PCAP.CD'), ('gdp', 'NY.GDP.MKTP.CD'), ('growth', 'N
           # people, how they live, and the planet: the maps outside Finance mode
           ('popgrow', 'SP.POP.GROW'), ('dense', 'EN.POP.DNST'), ('life', 'SP.DYN.LE00.IN'), ('births', 'SP.DYN.TFRT.IN'), ('old', 'SP.POP.65UP.TO.ZS'), ('urban', 'SP.URB.TOTL.IN.ZS'),
           ('women', 'SL.TLF.CACT.FE.ZS'), ('child', 'SH.DYN.MORT'), ('doctors', 'SH.MED.PHYS.ZS'), ('health', 'SH.XPD.CHEX.GD.ZS'), ('school', 'SE.XPD.TOTL.GD.ZS'), ('water', 'SH.H2O.SMDW.ZS'),
-          ('power', 'EG.ELC.ACCS.ZS'), ('net', 'IT.NET.USER.ZS'), ('carbon', 'EN.GHG.CO2.PC.CE.AR5'), ('renew', 'EG.FEC.RNEW.ZS'), ('forest', 'AG.LND.FRST.ZS'), ('air', 'EN.ATM.PM25.MC.M3')]
+          ('power', 'EG.ELC.ACCS.ZS'), ('net', 'IT.NET.USER.ZS'), ('carbon', 'EN.GHG.CO2.PC.CE.AR5'), ('renew', 'EG.FEC.RNEW.ZS'), ('forest', 'AG.LND.FRST.ZS'), ('air', 'EN.ATM.PM25.MC.M3'),
+          # added in 1.1: what each economy is made of and spends on; phones, protected land and violence
+          ('military', 'MS.MIL.XPND.GD.ZS'), ('research', 'GB.XPD.RSDV.GD.ZS'), ('govt', 'NE.CON.GOVT.ZS'), ('exports', 'NE.EXP.GNFS.ZS'), ('hightech', 'TX.VAL.TECH.MF.ZS'), ('rents', 'NY.GDP.TOTL.RT.ZS'), ('industry', 'NV.IND.TOTL.ZS'), ('farming', 'NV.AGR.TOTL.ZS'), ('services', 'NV.SRV.TOTL.ZS'), ('mobile', 'IT.CEL.SETS.P2'), ('protected', 'ER.LND.PTLD.ZS'), ('homicide', 'VC.IHR.PSRC.P5')]
 OLDER = {'gini': 2015}                                 # household surveys come years apart, so inequality may reach further back
 
 def codes():

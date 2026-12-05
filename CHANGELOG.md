@@ -2,6 +2,25 @@
 
 Notable changes to FarSight. Dates are UTC.
 
+## 1.1.0 (2026-12-05)
+
+### Added
+
+- **Nine more maps of the world's economy** in Finance mode: exports and high-technology exports; what each economy is made of (industry, farming, services, natural resources); and what it spends on government, its armed forces and research.
+- **Three more country maps** under Data views: mobile phones, killings, and protected land.
+- **Over the years.** With a country map on the globe, a country's card draws that measure year by year back to 1990, asked of the World Bank for that country alone. The pointer, a finger or the arrow keys read any year, the marker takes the colour that year would have on the map, and the line follows when another measure is picked. If the World Bank does not answer, the card says so and keeps its newest figures.
+- **Airports.** A new layer under Infrastructure, switched off to begin with: the world's large airports with scheduled flights, from OurAirports, each with its ticket and pilots' codes, its runways and its height above the sea. With the layer on, search finds an airport by name, town or three-letter code, and a place's card names the nearest one.
+
+### Fixed
+
+- **A shared link arrives exactly where it points.** The globe came to rest a little past the linked place: a fraction of a degree on a fast machine, several degrees on a slow one. Any move to an exact place now throws away the turn the controls were still carrying.
+- A power station's or an LNG terminal's card explains that kind of plant instead of repeating its layer's description.
+
+### Under it
+
+- `tools/make-airports.py` builds the airport list; `data/airports.csv` is the record of what is in the page. `tools/make-economy.py` takes twelve more World Bank indicators. Two indicators were tried and left out for covering too few countries: government debt and the value of listed companies.
+- New checks: `airports` and `trend`. The `linked` check and the tour link had been stopping before they checked anything since the test hooks were limited to `#test`; both run again, and `linked` now also runs on a phone.
+
 ## 1.0.0 (2026-11-29)
 
 The first release.

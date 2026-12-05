@@ -197,6 +197,7 @@ function paintLegend() {
 function setOverlay(id, refresh) {
   const def = overDef(id); id = def ? id : '';
   prefs.overlay = id; savePrefs(); over.want = id; over.failed = false; over.answered = 0;
+  trendSync();                                               /* a card that is open follows the map: its line is redrawn for the new measure */
   const run = ++over.run, live = () => over.run === run;
   const pick = $('#overlay-pick'); if (pick && pick.value !== id) { pick.value = id; pick.closest('.layer').classList.toggle('off', !id); }
   if (!id) { over.id = ''; fineDrop(); setCount('overlay', ''); setStatus('gibs', 'off'); return paintLegend(); }

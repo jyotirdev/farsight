@@ -31,6 +31,7 @@ $('#tab-layers').addEventListener('change', e => {
   if (key === 'cables') { if (on) loadCables(); if (cablesObj) cablesObj.visible = on; if (!on && selected && selected.layer === 'cable') select(null); }
   if (ENERGY[key] && on) loadEnergy(key);
   if (key === 'lng' && on) loadLng();
+  if (key === 'airports' && on) loadAirports();
   if (key === 'markets' && on) loadMarkets();
   if (key === 'pipes') { if (on) loadPipes(); if (pipesObj) pipesObj.visible = on; if (!on && selected && selected.layer === 'pipe') select(null); }
   if (selected && selected.layer === key && !on) select(null);
@@ -199,6 +200,7 @@ const BOOT = [
   { label: 'Live cameras', from: 'road agencies', sched: 'cams', src: 'cams', text: () => count(['cams']).toLocaleString() + ' cameras' },
   { label: 'Undersea cables', from: 'this file', run: () => loadCables(), when: () => isOn('cables'), ok: () => !!cablesObj, text: () => cables.list.length + ' cables' },
   { label: 'Power stations and pipelines', from: 'this file', run: () => loadEnergyOn(), when: () => ENERGY_KEYS.some(isOn), ok: () => energyCount() > 0, text: () => energyCount().toLocaleString() + ' sites and pipelines' },
+  { label: 'Airports', from: 'this file', run: () => loadAirports(), when: () => isOn('airports'), ok: () => layers.airports.items.length > 0, text: () => layers.airports.items.length.toLocaleString() + ' airports' },
   { label: 'Nuclear facilities', from: 'this file', run: () => { loadNuclear(); sched.nuclear.next = Date.now() + 3000; }, when: () => layers.nuclear.on, ok: () => layers.nuclear.items.length > 0, text: () => nukeSites.length + ' power stations' }
 ];
 /* feeds whose layer is switched off are left out of the start-up list */
@@ -279,7 +281,8 @@ function ping() {
 const bootDistance = () => Math.min(view.fit * 1.3, controls.maxDistance * 0.9);
 function stepIntro(now) {
   /* the way in is timed from the first frame drawn after it, not from the click: whatever the page had to do in between is not taken out of the start of the rise */
-  if (intro.exitNew) { intro.exitNew = false; if (now > intro.exitAt) { if (intro.pulseAt === intro.exitAt) intro.pulseAt = now; intro.exitAt = now; } }
+  /* while loading, the turning speed is scaled to the length of each frame; from here on it is a speed per frame again, so it goes back to its plain value (on a slow machine it would otherwise carry on several times too fast) */
+  if (intro.exitNew) { controls.autoRotateSpeed = Math.min(controls.autoRotateSpeed, 0.7); intro.exitNew = false; if (now > intro.exitAt) { if (intro.pulseAt === intro.exitAt) intro.pulseAt = now; intro.exitAt = now; } }
   if (intro.freeze != null) { now = (intro.freeze < 0 ? intro.exitAt - intro.freeze * 1000 : intro.start + intro.freeze * 1000); if (intro.freeze >= 0) intro.clock = intro.freeze * 1000; }     /* test only: hold the opening at one moment */
   const dtm = Math.min(250, now - (intro.last || now)); intro.last = now;
   if (!intro.done) {
@@ -508,6 +511,8 @@ if (location.hash === '#test') Object.assign(window.__farsight, {
   cableAt: (lat, lon, px) => { const c = cableNear(lat, lon, pixelReach(px || 6)); return c ? c.title : null; },
   pipeMid: title => { const it = pipes.list.find(x => x.title === title); if (!it) return null; const l = it.lines.reduce((a, b) => (b.length > a.length ? b : a)), q = l[l.length >> 1]; return [q[1], q[0]]; },
   lineAt: (lat, lon, px) => { const c = lineNear(lat, lon, pixelReach(px || 6)); return c ? c.layer + ': ' + c.title : null; },
+  airports: () => layers.airports.items.length,
+  trend: () => { const el = $('#detail [data-trend]'); return el ? { cc: el.dataset.trend, fig: el.dataset.fig || '', hidden: el.hidden, years: el.rows ? el.rows.length : 0, at: el.rows ? el.rows[el.at][0] : null, text: el.textContent.replace(/\s+/g, ' ').trim() } : null; },
   energy: () => { const o = { pipes: pipes.list.length, pipesShown: !!(pipesObj && pipesObj.visible) }; for (const k of Object.keys(ENERGY).concat('lng')) o[k] = layers[k].items.length; return o; },
   cableInfo: () => ({ n: cables.list.length, shown: !!(cablesObj && cablesObj.visible), hi: !!cables.hi, mid: cables.list.slice(0, 3).map(c => [c.title, c.lat, c.lon]) }),
   kinds: () => { const k = {}; for (const x of layers.nuclear.items) k[x.kind] = (k[x.kind] || 0) + 1; return JSON.stringify(k); },

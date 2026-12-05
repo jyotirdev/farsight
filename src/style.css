@@ -922,6 +922,24 @@ h3 { padding: 16px 8px 6px; }
 .fin-grid.fin-keys { margin-bottom: 10px; } .fin-grid.fin-keys > div { align-items: center; font: 12px var(--font); border-top: 0; padding: 3px 0; }
 .fin-keys i { flex: none; width: 8px; height: 8px; border-radius: 2.5px; background: #ffd27a; }
 .fin-grid.fin-keys span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fin-grid.fin-keys em { font: 11.5px var(--mono); color: var(--text-2); }
+/* over the years: the measure on the globe as a line for the country whose card is open (85-trend.js).
+   The line and the words are in the text inks; only the marker takes the colour its value has on the map. */
+.trend { margin: 14px 8px 2px; }
+.insp-title .trend { margin: 14px 0 0; }
+#detail .trend .trend-h { padding: 0 0 7px; }
+#detail .trend-read { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin: 0 0 8px; }
+#detail .trend-read b { font: 600 19px/1.15 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--text); }
+#detail .trend-read span { font-size: 11.5px; color: var(--text-3); }
+.trend-plot { position: relative; height: 84px; border-radius: 6px; cursor: crosshair; touch-action: pan-y; outline: none; }
+.trend-plot:focus-visible { box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); }
+.trend-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trend-line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trend-area { fill: rgba(255, 255, 255, .055); stroke: none; }
+.trend-zero { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.trend-x { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: var(--line-strong); pointer-events: none; }
+.trend-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; box-shadow: 0 0 0 2px #1b1b1f; pointer-events: none; }
+#detail .trend-ends { display: flex; justify-content: space-between; margin: 5px 0 0; font: 400 11px/1.3 var(--mono); color: var(--text-3); }
+#detail .trend-say, #detail .trend-none { margin: 7px 0 0; font-size: 11.5px; line-height: 1.4; }
 /* a fold in a card: a line to open, with what is inside said under it */
 .fold { margin: 12px 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .fold summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; cursor: pointer; list-style: none; border-radius: 6px; }

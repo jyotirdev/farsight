@@ -181,6 +181,15 @@ const meteoOne = (la, lo, full) => { const o = { latitude: la, longitude: lo, el
       if (h === 'api.worldbank.org') {
         const eco = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'economy.json'), 'utf8')), code = decodeURIComponent(U.pathname.split('/indicator/')[1] || ''), fig = Object.keys(eco.codes).find(k => eco.codes[k] === code);
         if (!fig) return json([{ message: [{ id: '120', key: 'Invalid value', value: 'The provided parameter value is not valid' }] }]);
+        /* one country's figure year by year (the line in its card): rising to the built-in figure, with a dip in 2009; and three rows that must be ignored: an empty year, a figure no economy could have, a year before 1990 */
+        const one = /\/country\/([A-Za-z]{2})\/indicator\//.exec(U.pathname);
+        if (one) {
+          const cc = one[1].toUpperCase(), f = eco.figures[fig][cc], hist = [];
+          if (!f) return json([{ page: 0, pages: 0, per_page: 100, total: 0 }, null]);
+          for (let y = f[1]; y >= 1995; y--) hist.push({ indicator: { id: code }, country: { id: cc, value: cc }, countryiso3code: '', date: String(y), value: y === 2003 ? null : +(f[0] * (0.55 + 0.45 * (y - 1995) / Math.max(1, f[1] - 1995)) * (y === 2009 ? 0.8 : 1)).toPrecision(6), decimal: 1 });
+          hist.push({ indicator: { id: code }, country: { id: cc }, date: '2001', value: 9e15 }, { indicator: { id: code }, country: { id: cc }, date: '1985', value: f[0] });
+          return json([{ page: 1, pages: 1, per_page: 100, total: hist.length, lastupdated: '2026-11-11' }, hist]);
+        }
         const rows = Object.entries(eco.figures[fig]).map(([cc, f]) => ({ indicator: { id: code, value: fig }, country: { id: cc, value: cc }, countryiso3code: '', date: String(f[1]), value: f[0], obs_status: '', decimal: 1 }));
         /* newer than the built-in copy for India; and three things that must be ignored: a region, an empty figure, a figure no economy could have.
            Not for the README's pictures, where every country's figure should be the real one. */
@@ -325,7 +334,7 @@ const meteoOne = (la, lo, full) => { const o = { latitude: la, longitude: lo, el
     const bootMs = Date.now() - t0;
     if (action === 'bootdone' || action === 'boot') await page.screenshot({ path: `${OUT}/shot-${name}-${mode}-bootdone.png` });
     if (action === 'boot') { await page.evaluate(() => document.querySelector('#boot-go').click()); await page.waitForTimeout(650); await page.screenshot({ path: `${OUT}/shot-${name}-${mode}-boot-exit.png` }); }
-    const bootStates = await page.evaluate(() => window.__farsight.boot());
+    const bootStates = await page.evaluate(() => (window.__farsight ? window.__farsight.boot() : '(opened by a link: no test hooks)'));      /* the hooks are only there under #test */
     await page.evaluate(() => document.querySelector('#boot-go').click()); await page.waitForTimeout(mode === 'nocors' ? 4200 : 3600);
     const cx = vp.width / 2, cy = name === 'phone' ? vp.height * 0.3 : vp.height / 2;
     const tab = async t => { await page.click('.tabs [data-tab="' + t + '"]'); await page.waitForTimeout(300); };
@@ -335,7 +344,7 @@ const meteoOne = (la, lo, full) => { const o = { latitude: la, longitude: lo, el
       const near = (a, b) => a && b && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) <= 6;
       const mood = mode === 'offline' ? 'offline' : mode === 'backup' ? 'backup' : 'ok';
       const ids = (await page.evaluate(() => window.__farsight.views())).filter(v => /^wb-/.test(v));
-      if (ids.length !== 19) errors.push('world: ' + ids.length + ' maps, expected 19');
+      if (ids.length !== 22) errors.push('world: ' + ids.length + ' maps, expected 22');
       await tab('layers');
       for (const id of ids) {
         await pickView(page, id); await page.waitForTimeout(1200);
@@ -380,7 +389,7 @@ const meteoOne = (la, lo, full) => { const o = { latitude: la, longitude: lo, el
       await page.waitForFunction(() => { const f = window.__farsight.fin(); return f.on && !f.busy; }, null, { timeout: 40000 }).catch(() => errors.push('world: Finance mode did not open'));
       await page.waitForTimeout(2500);
       const fin = await page.evaluate(() => ({ menu: document.querySelectorAll('#fin [data-fin-view]').length, strays: document.querySelectorAll('#fin [data-fin-view^="wb-"], #fin [data-view]').length, view: window.__farsight.fin().view }));
-      if (fin.menu !== 18 || fin.strays || !/^eco-/.test(fin.view)) errors.push('world: Finance mode is not keeping to money: ' + JSON.stringify(fin)); else console.log('  Finance mode: eighteen maps, all of them about money');
+      if (fin.menu !== 27 || fin.strays || !/^eco-/.test(fin.view)) errors.push('world: Finance mode is not keeping to money: ' + JSON.stringify(fin)); else console.log('  Finance mode: twenty-seven maps, all of them about money');
       if (name === 'phone') await page.evaluate(() => document.querySelector('#fin [data-fin="off"]').click()); else await page.keyboard.press('Escape');
       await page.waitForFunction(() => { const f = window.__farsight.fin(); return !f.on && !f.busy; }, null, { timeout: 15000 }).catch(() => errors.push('finance: the leaving did not finish')); await page.waitForTimeout(1500);
     }
@@ -1145,7 +1154,8 @@ const meteoOne = (la, lo, full) => { const o = { latitude: la, longitude: lo, el
       /* arriving by a link (HASH=@lat,lon,dist,view): after the opening the globe turns to that view; read off the status bar what is under the middle of the screen */
       const want = (process.env.HASH || '').replace(/^@/, '').split(',');
       await page.waitForTimeout(+(process.env.LINK_WAIT || 9000));
-      await page.mouse.move(cx + 1, cy + 1); await page.waitForTimeout(700); await page.mouse.move(cx, cy); await page.waitForTimeout(1200);
+      const my = name === 'phone' ? vp.height / 2 - Math.round(vp.height * 0.15) : cy;      /* on a phone the globe sits above the middle of the screen: this is its centre */
+      await page.mouse.move(cx + 1, my + 1); await page.waitForTimeout(700); await page.mouse.move(cx, my); await page.waitForTimeout(1200);
       const got = await page.evaluate(() => ({ cursor: document.querySelector('#cursor').textContent, view: (document.querySelector('#overlay-pick') || {}).value, legend: (document.querySelector('#legend') || {}).hidden === false }));
       console.log('  arrived by link ' + want.join(',') + ': middle of the screen is over', got.cursor, '| NASA view:', got.view || 'none');
       const m = /([\d.]+)° ([NS]), ([\d.]+)° ([EW])/.exec(got.cursor || '');
@@ -1236,7 +1246,7 @@ const meteoOne = (la, lo, full) => { const o = { latitude: la, longitude: lo, el
       } else if (f.coins || f.panel.includes('One US dollar buys')) errors.push('finance: rates shown with every service out of reach');
       /* every map: the colour at eight countries is the colour their figure calls for */
       const maps = await page.evaluate(() => [...document.querySelectorAll('#fin [data-fin-view]')].map(b => b.dataset.finView));
-      if (maps.length !== 18) errors.push('finance: ' + maps.length + ' maps, expected 18');
+      if (maps.length !== 27) errors.push('finance: ' + maps.length + ' maps, expected 27');
       for (const id of maps) {
         const ring = await page.evaluate(v => { document.querySelector('[data-fin-view="' + v + '"]').click(); return window.__farsight.fin().wipe; }, id); await page.waitForTimeout(id === 'eco-fx' ? 2500 : 1500);
         await page.waitForFunction(() => window.__farsight.fin().wipe === 2, null, { timeout: 15000 }).catch(() => {});          /* six tenths of a second on a real machine; this one can take seconds to draw a frame */
@@ -1297,6 +1307,98 @@ const meteoOne = (la, lo, full) => { const o = { latitude: la, longitude: lo, el
         if (f.on || /finance/.test(f.cls) || f.layersOn.join() !== before.layersOn.join() || f.want !== before.want) errors.push('finance: leaving did not put everything back: ' + f.layersOn.join(' '));
         if (f.music) errors.push('finance: its music played on after leaving');
       }
+    }
+    if (action === 'trend') {
+      /* over the years: with a country map on, a country's card draws that measure year by year, follows the map, reads out any year, and says so when the World Bank is silent */
+      const T = () => page.evaluate(() => window.__farsight.trend()), setView = v => page.evaluate(v => { const p = document.querySelector('#overlay-pick'); p.value = v; p.dispatchEvent(new Event('change', { bubbles: true })); }, v);
+      await page.evaluate(() => window.__farsight.spin(false));
+      await page.evaluate(() => window.__farsight.place(22.5, 79, 'India')); await page.waitForTimeout(3500);
+      let t = await T();
+      console.log('  no map on:', JSON.stringify(t));
+      if (mode === 'ok' && (!t || !t.hidden)) errors.push('trend: shown with no country map on, or the card has no place for it');
+      await setView('wb-life'); await page.waitForTimeout(3500); t = await T();
+      console.log('  life expectancy:', JSON.stringify(t));
+      if (mode === 'ok') {
+        if (!t || t.hidden || t.fig !== 'life' || t.cc !== 'IN') errors.push('trend: not shown for India with the life expectancy map on');
+        else {
+          if (!/^Life expectancy in India/.test(t.text) || !/the newest on record/.test(t.text) || !/Highest .* in \d{4}, lowest .* in 1995/.test(t.text) || !/World Bank figures\.$/.test(t.text)) errors.push('trend: reads: ' + t.text);
+          if (t.years < 20 || t.years > 40) errors.push('trend: ' + t.years + ' years drawn');           /* 1995 to the newest, less the empty year; the impossible figure and 1985 left out */
+          const box = await page.evaluate(() => { const p = document.querySelector('#detail .trend-plot'); p.scrollIntoView({ block: 'center' }); const b = p.getBoundingClientRect(), d = document.querySelector('#detail .trend-dot').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, dot: [Math.round(d.left - b.left), Math.round(d.top - b.top)], line: document.querySelector('#detail .trend-line').getAttribute('d').length }; });
+          console.log('  plot:', JSON.stringify(box));
+          if (box.w < 150 || box.h < 60 || box.line < 100) errors.push('trend: the plot is ' + Math.round(box.w) + ' by ' + Math.round(box.h));
+          await page.screenshot({ path: `${OUT}/shot-${name}-trend-life.png` });
+          await page.mouse.move(box.x + box.w * 0.25, box.y + box.h / 2); await page.waitForTimeout(400);
+          const mid = await T(); console.log('  pointer a quarter of the way along:', mid.at, '|', mid.text.slice(0, 60));
+          if (!(mid.at > 1996 && mid.at < t.at - 5) || /newest/.test(mid.text)) errors.push('trend: the pointer picked ' + mid.at);
+          await page.screenshot({ path: `${OUT}/shot-${name}-trend-hover.png` });
+          await page.mouse.move(box.x + box.w / 2, box.y - 60); await page.waitForTimeout(400);
+          const back = await T(); if (back.at !== t.at) errors.push('trend: leaving the plot left the marker on ' + back.at);
+          await page.focus('#detail .trend-plot'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(200);
+          const key = await T(); console.log('  two presses of the left arrow:', key.at, '| spoken:', await page.evaluate(() => document.querySelector('#detail .trend-plot').getAttribute('aria-valuetext')));
+          if (key.at !== t.at - 2) errors.push('trend: the arrow keys landed on ' + key.at);
+          await page.keyboard.press('Home'); if ((await T()).at !== 1995) errors.push('trend: Home did not go to the first year');
+        }
+        await setView('eco-growth'); await page.waitForTimeout(3000); t = await T();
+        console.log('  growth:', JSON.stringify(t));
+        if (!t || t.hidden || t.fig !== 'growth' || !/^Economic growth in India/.test(t.text)) errors.push('trend: did not follow the map to economic growth');
+        await setView('eco-fx'); await page.waitForTimeout(2500); t = await T();
+        if (!t || !t.hidden) errors.push('trend: shown for the currency map, which the World Bank has no series for');
+        await setView('rain'); await page.waitForTimeout(1500); t = await T();
+        if (!t || !t.hidden) errors.push('trend: shown under a NASA view');
+        /* in Finance mode the card leads with the country's sheet, and the line sits above it */
+        await setView(''); await page.evaluate(() => document.querySelector('[data-fin="on"]').click()); await page.waitForTimeout(9000);
+        await page.evaluate(() => window.__farsight.place(-10, -52, 'Brazil')); await page.waitForTimeout(3500); t = await T();
+        console.log('  Finance mode, Brazil:', JSON.stringify(t));
+        if (!t || t.hidden || t.cc !== 'BR' || !t.years) errors.push('trend: not shown in Finance mode');
+        await page.evaluate(() => { const b = document.querySelector('#detail [data-fin-view="eco-military"]'); if (b) b.click(); }); await page.waitForTimeout(3000); t = await T();
+        console.log('  after picking military spending from the sheet:', t && t.text.slice(0, 70));
+        if (!t || t.fig !== 'military' || !/^Military spending in Brazil/.test(t.text)) errors.push('trend: did not follow a measure picked from the sheet');
+        await page.screenshot({ path: `${OUT}/shot-${name}-trend-finance.png` });
+      } else {
+        /* nothing answers: the country is still known in Finance mode, from the map held in the page, and its card says why there is no line */
+        await page.evaluate(() => document.querySelector('[data-fin="on"]').click()); await page.waitForTimeout(9000);
+        await page.evaluate(() => window.__farsight.place(-10, -52, 'Brazil')); await page.waitForTimeout(8000); t = await T();
+        console.log('  Finance mode, Brazil, no answer:', JSON.stringify(t));
+        if (!t || t.hidden || !/^Income per person in Brazil, year by year ?The World Bank did not answer/.test(t.text)) errors.push('trend: with no answer the card says: ' + (t && t.text));
+        await page.screenshot({ path: `${OUT}/shot-${name}-trend-silent.png` });
+      }
+      console.log(name, mode, 'trend errors:', errors.length ? errors.join('\n') : 'none'); await page.close(); continue;
+    }
+    if (action === 'airports') {
+      /* the airports: off to begin with, unpacked when switched on, findable by name, town and code, clickable, and gone again when switched off */
+      const card = () => page.evaluate(() => { const d = document.querySelector('#detail'); return (d.querySelector('.big') || {}).textContent + ' || ' + (d.querySelector('.big + p') || {}).textContent + ' || ' + [...d.querySelectorAll('.kv > div')].map(x => x.textContent).join(' | ') + ' || ' + ((d.querySelector('.explain') || {}).textContent || '').length + ' letters of explanation || ' + [...d.querySelectorAll('a')].map(a => a.getAttribute('href')).filter(h => /ourairports/.test(h)).join(' '); });
+      const n0 = await page.evaluate(() => window.__farsight.airports());
+      if (n0 !== 0) errors.push('airports: unpacked before the layer was switched on (' + n0 + ')');
+      await page.evaluate(() => window.__farsight.spin(false));
+      if (name === 'phone') await page.click('[data-tab="layers"]').catch(() => {});
+      await page.evaluate(() => document.querySelector('#layer-airports').click()); await page.waitForTimeout(3000);
+      const n1 = await page.evaluate(() => window.__farsight.airports()), shown = await page.evaluate(() => (document.querySelector('#count-airports') || {}).textContent);
+      console.log('  switched on:', n1, 'airports | count shown:', shown);
+      if (n1 < 1000 || shown !== n1.toLocaleString()) errors.push('airports: ' + n1 + ' unpacked, the list says ' + shown);
+      await page.evaluate(() => window.__farsight.look(24, 62)); await page.waitForTimeout(2500); await page.screenshot({ path: `${OUT}/shot-${name}-airports-map.png` });
+      for (const [title, want] of [['Indira Gandhi International Airport', /New Delhi, India \|\| Ticket codeDEL \| Pilots’ codeVIDP \| Runways4, the longest 4,430 m \| Height237 m above sea level .*ourairports\.com\/airports\/VIDP\/$/],
+        ['El Dorado International Airport', /Bogota, Colombia .*BOG .*2,548 m above sea level/], ['Amsterdam Airport Schiphol', /Amsterdam, Netherlands .*AMS .*Height3 m below sea level/]]) {
+        const ok = await page.evaluate(t => window.__farsight.find('airports', t), title); await page.waitForTimeout(1200);
+        const c = ok ? await card() : '';
+        console.log('  ' + (ok ? c : 'NOT FOUND: ' + title));
+        if (!ok) errors.push('airports: not found: ' + title); else if (!want.test(c)) errors.push('airports: the card for ' + title + ' reads: ' + c);
+        if (title.startsWith('Indira')) await page.screenshot({ path: `${OUT}/shot-${name}-airports-card.png` });
+      }
+      const box = await page.$('#search-input, #search input, input[type="search"]');
+      if (!box) errors.push('airports: no search box'); else for (const [q, first] of [['DEL', 'Indira Gandhi International Airport'], ['heathrow', 'London Heathrow Airport'], ['nairobi', 'Jomo Kenyatta International Airport']]) {
+        await box.click(); await box.fill(''); await box.type(q, { delay: 30 }); await page.waitForTimeout(1800);
+        const rows = await page.evaluate(() => [...document.querySelectorAll('#search-results .row, .results .row, [role="option"]')].slice(0, 8).map(r => r.textContent.trim().replace(/\s+/g, ' ').slice(0, 90)));
+        console.log('  search "' + q + '":', rows.join(' ; '));
+        if (!rows.some(r => r.includes(first))) errors.push('airports: searching "' + q + '" did not offer ' + first);
+        if (q === 'DEL') await page.screenshot({ path: `${OUT}/shot-${name}-airports-search.png` });
+        await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+      }
+      await page.evaluate(t => window.__farsight.find('airports', t), 'London Heathrow Airport'); await page.waitForTimeout(800);
+      await page.evaluate(() => document.querySelector('#layer-airports').click()); await page.waitForTimeout(1500);
+      const open = await page.evaluate(() => !!document.querySelector('#detail .big'));
+      console.log('  switched off: selected card still open:', open);
+      if (open) errors.push('airports: the card stayed open after the layer was switched off');
+      console.log(name, 'airports errors:', errors.length ? errors.join('\n') : 'none'); await page.close(); continue;
     }
     if (action === 'energy') {
       /* power stations, LNG terminals and gas pipelines: off to begin with, unpacked when switched on, findable, clickable, and gone again when switched off */

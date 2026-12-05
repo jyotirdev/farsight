@@ -1,6 +1,6 @@
 {
   "name": "farsight",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open-source intelligence for the whole planet: a live 3D globe of earthquakes, storms, wildfires, satellites, power and undersea cables, with the world's economy, markets and currencies mapped country by country. Built entirely on open public data.",
   "homepage": "https://jyotirdev.github.io/farsight/",
   "repository": {
@@ -14,7 +14,7 @@
   "license": "MIT",
   "scripts": {
     "build": "node tools/build.js && node --check .build/app.check.js",
-    "data": "python3 tools/make-data.py && python3 tools/make-energy.py && python3 tools/make-stars.py && python3 tools/make-world.py && python3 tools/make-economy.py",
+    "data": "python3 tools/make-data.py && python3 tools/make-energy.py && python3 tools/make-airports.py && python3 tools/make-stars.py && python3 tools/make-world.py && python3 tools/make-economy.py",
     "serve": "python3 -m http.server 8080",
     "shots": "node tests/smoke.js ok readme && python3 tools/readme-shots.py",
     "test": "node tests/tones.js && node tests/smoke.js ok quake && node tests/smoke.js ok sky && node tests/smoke.js ok skip && node tests/smoke.js offline boot"

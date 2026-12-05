@@ -1,10 +1,11 @@
 # Raw data for the built-in layers
 
-Some things on the globe do not come from a live feed: undersea cables, nuclear power reactors, the energy map (power stations, gas pipelines, LNG terminals), and the stars. The files they are built from are kept here, so the compact versions in `assets/` can be rebuilt and checked. The cable and reactor files are exactly as published; the energy files are cut-down extracts, because the originals run to 80 MB.
+Some things on the globe do not come from a live feed: undersea cables, nuclear power reactors, the energy map (power stations, gas pipelines, LNG terminals), the airports, and the stars. The files they are built from are kept here, so the compact versions in `assets/` can be rebuilt and checked. The cable and reactor files are exactly as published; the energy files are cut-down extracts, because the originals run to 80 MB.
 
 ```bash
 python3 tools/make-data.py     # data/  ->  assets/cables.json, assets/nuclear.json
 python3 tools/make-energy.py   # data/  ->  assets/energy.json
+python3 tools/make-airports.py # data/  ->  assets/airports.json
 python3 tools/make-stars.py    # data/  ->  assets/stars.b64
 python3 tools/make-world.py    # data/  ->  assets/world.json
 python3 tools/make-economy.py  # data/  ->  assets/economy.json
@@ -17,6 +18,7 @@ node tools/build.js            # embeds them in index.html
 | `nuclear_power_plants.json`, `nuclear_reactor_types.json` | [GeoNuclearData](https://github.com/cristianst85/GeoNuclearData) 0.17.17 (3 March 2024): IAEA PRIS and World Nuclear Association records | Open Database License 1.0 |
 | `energy-plants.csv` | [Global Energy Monitor](https://globalenergymonitor.org/projects/global-integrated-power-tracker/), Global Integrated Power Tracker, edition of 30 April 2025, cut down to the larger stations | CC BY 4.0 |
 | `energy-pipelines.geojson`, `energy-lng.csv` | [Global Energy Monitor](https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/), Global Gas Infrastructure Tracker, edition of 1 May 2025, cut down to the longer pipelines and working terminals | CC BY 4.0 |
+| `airports.csv` | [OurAirports](https://ourairports.com/data/), as published on 4 December 2026, cut down to the large airports with scheduled flights, with the number and greatest length of each one's open runways | Public domain |
 | `stars.csv` | The [Yale Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html), 5th revised edition (Hoffleit and Warren, 1991), from [Bretton Wade's JSON conversion](https://github.com/brettonw/YaleBrightStarCatalog) (commit `abffb3b`), cut down to the 8,404 stars of magnitude 6.5 or brighter | Public domain (the conversion is MIT) |
 
 These files are **not** covered by the repository's MIT licence. See [NOTICE.md](../NOTICE.md).
@@ -63,9 +65,22 @@ node tools/build.js
 
 The faintest magnitude kept is `FAINTEST` at the top of the script. If it changes, or the star file does, run `python3 tools/make-sky-ref.py` as well (it needs `pip install ephem`): it rewrites `tests/sky-ref.json`, the answers the sky test checks the app against.
 
+## The airports
+
+`airports.csv` is written by `tools/make-airports.py --from DIR` out of three of OurAirports' own files, `airports.csv`, `runways.csv` and `countries.csv`. They are on [ourairports.com/data](https://ourairports.com/data/) and in OurAirports' own [repository on GitHub](https://github.com/davidmegginson/ourairports-data), which is rebuilt from the site every night.
+
+What is kept: every airport OurAirports classes as large that has scheduled flights and a three-letter ticket code, about 1,150 of them. That class is OurAirports' editors' judgement, not a measure of traffic: it holds the world's hubs and the main airport of most smaller countries and islands. Each row keeps OurAirports' own identifier, so any entry can be traced back, and the last column is the day the files were taken. To refresh it:
+
+```bash
+mkdir oa && cd oa
+for f in airports runways countries; do curl -LO https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/$f.csv; done
+cd .. && python3 tools/make-airports.py --from oa
+node tools/build.js
+```
+
 ## Country shapes and the economy
 
-`world.json` holds an outline for each of 226 countries and territories; `economy.csv` holds the newest World Bank figure for each country and indicator, with the day it was taken: eighteen indicators about a country's economy, and eighteen about its people, how they live and the planet. The list is `WANTED` at the top of `tools/make-economy.py`. `tools/make-world.py` and `tools/make-economy.py` pack them into `assets/world.json` and `assets/economy.json`.
+`world.json` holds an outline for each of 226 countries and territories; `economy.csv` holds the newest World Bank figure for each country and indicator, with the day it was taken: twenty-six indicators about a country's economy, and twenty-two about its people, how they live and the planet. The list is `WANTED` at the top of `tools/make-economy.py`. `tools/make-world.py` and `tools/make-economy.py` pack them into `assets/world.json` and `assets/economy.json`.
 
 The shapes do not need updating. The figures are only the floor the page stands on: it asks the World Bank for newer ones as it runs. To refresh the built-in copy, once a year is plenty:
 

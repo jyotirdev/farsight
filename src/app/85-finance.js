@@ -12,7 +12,7 @@
    number is one a real economy could have. An answer that fails is treated as no answer and the next source is tried.
    ============================================================ */
 Object.assign(SOURCES, {
-  worldbank: { label: 'World Bank', what: 'Seventeen measures of every country’s economy, from income and prices to reserves and inequality', url: 'https://data.worldbank.org/', lazy: true },
+  worldbank: { label: 'World Bank', what: 'The measures of every country’s economy, from income and prices to reserves and inequality, and how each has moved over the years', url: 'https://data.worldbank.org/', lazy: true },
   fxpast:    { label: 'Frankfurter, a year back', what: 'Exchange rates of a year ago, to show which currencies have gained and lost', url: 'https://frankfurter.dev/', lazy: true },
   crypto:    { label: 'Coinbase', what: 'The going price of bitcoin and ether', url: 'https://www.coinbase.com/', lazy: true }
 });
@@ -62,7 +62,8 @@ for (const k in ASSET.economy.figures) eco.figures[k] = Object.assign({}, ASSET.
 const ECO_SANE = { income: [50, 400000], ppp: [200, 400000], gdp: [1e7, 6e13], growth: [-70, 150], prices: [-30, 100000], jobs: [0, 70], trade: [1, 900], people: [500, 2e9], account: [-90, 90], invest: [-1500, 1500],
   remit: [0, 80], reserves: [0, 80], resusd: [0, 6e12], credit: [0, 500], saving: [-90, 95], gini: [15, 75], lend: [0, 150], tax: [0, 80],
   popgrow: [-15, 20], dense: [0.01, 30000], life: [30, 95], births: [0.4, 9], old: [0.3, 45], urban: [3, 100], women: [2, 95], child: [0.5, 400], doctors: [0.001, 12], health: [0.3, 35], school: [0.1, 20],
-  water: [0.5, 100], power: [0.5, 100], net: [0, 100], carbon: [0, 100], renew: [0, 100], forest: [0, 100], air: [0.5, 200] };
+  water: [0.5, 100], power: [0.5, 100], net: [0, 100], carbon: [0, 100], renew: [0, 100], forest: [0, 100], air: [0.5, 200],
+  military: [0, 60], research: [0, 10], govt: [0, 80], exports: [0, 260], hightech: [0, 100], rents: [0, 90], industry: [0, 95], farming: [0, 70], services: [5, 100], mobile: [0, 700], protected: [0, 100], homicide: [0, 150] };
 /* the built-in copy goes through the same check as a live answer (it holds one slip of the World Bank's own: a country spending a hundred-thousandth of a percent on schools) */
 for (const f in eco.figures) { const s = ECO_SANE[f]; if (s) for (const cc in eco.figures[f]) { const v = eco.figures[f][cc][0]; if (!(v >= s[0] && v <= s[1])) delete eco.figures[f][cc]; } }
 /* a figure worked out from two others: the price level is income at market prices over income at local prices */
@@ -165,7 +166,10 @@ const ECO_SAY = {
   births: v => v.toFixed(1) + ' children per woman', old: v => pct(v) + ' are 65 or older', urban: v => Math.round(v) + '% live in towns and cities', women: v => Math.round(v) + '% of women work or seek work',
   child: v => (v < 10 ? v.toFixed(1) : Math.round(v)) + ' in 1,000 die before five', doctors: v => v.toFixed(v < 1 ? 2 : 1) + ' doctors for 1,000 people', health: v => share(v), school: v => share(v),
   water: v => Math.round(v) + '% have safe water', power: v => Math.round(v) + '% have electricity', net: v => Math.round(v) + '% use the internet', carbon: v => v.toFixed(1) + ' tonnes each a year',
-  renew: v => Math.round(v) + '% of energy is renewable', forest: v => Math.round(v) + '% of the land is forest', air: v => Math.round(v) + ' µg/m³ of fine particles'
+  renew: v => Math.round(v) + '% of energy is renewable', forest: v => Math.round(v) + '% of the land is forest', air: v => Math.round(v) + ' µg/m³ of fine particles',
+  military: v => share(v) + ' goes to the military', research: v => share(v) + ' goes to research', govt: v => share(v) + ' is spent by government', exports: v => 'Exports are ' + share(v),
+  hightech: v => Math.round(v) + '% of factory exports are high technology', rents: v => share(v) + ' comes from natural resources', industry: v => share(v) + ' is industry', farming: v => share(v) + ' is farming', services: v => share(v) + ' is services',
+  mobile: v => Math.round(v) + ' mobile lines for every 100 people', protected: v => Math.round(v) + '% of the land is protected', homicide: v => (v < 10 ? v.toFixed(1) : Math.round(v)) + ' killings a year for every 100,000 people'
 };
 function ecoSay(fig, cc, plain) {
   const v = ecoValue(fig, cc), cur = COUNTRY[cc] && COUNTRY[cc][1];
@@ -190,14 +194,17 @@ const ECO_NUM = {
   income: v => '$' + num(Math.round(v)), ppp: v => '$' + num(Math.round(v)), gdp: v => money(v), growth: signed, prices: minus, cost: whole, lend: pct, fx: signed, jobs: pct, gini: v => v.toFixed(1),
   trade: whole, account: signed, invest: minus, remit: pct, reserves: v => v.toFixed(1) + ' months', saving: minus, credit: whole, tax: pct,
   people: v => bigNum(Math.round(v)), popgrow: signed, dense: v => (v < 10 ? v.toFixed(1) : num(Math.round(v))), life: v => v.toFixed(1), births: v => v.toFixed(1), old: pct, urban: whole, women: whole,
-  child: v => (v < 10 ? v.toFixed(1) : String(Math.round(v))), doctors: v => v.toFixed(v < 1 ? 2 : 1), health: pct, school: pct, water: whole, power: whole, net: whole, carbon: v => v.toFixed(1) + ' t', renew: whole, forest: whole, air: v => String(Math.round(v))
+  child: v => (v < 10 ? v.toFixed(1) : String(Math.round(v))), doctors: v => v.toFixed(v < 1 ? 2 : 1), health: pct, school: pct, water: whole, power: whole, net: whole, carbon: v => v.toFixed(1) + ' t', renew: whole, forest: whole, air: v => String(Math.round(v)),
+  military: pct, research: pct, govt: whole, exports: whole, hightech: whole, rents: pct, industry: whole, farming: pct, services: whole, mobile: v => String(Math.round(v)), protected: whole, homicide: v => (v < 10 ? v.toFixed(1) : String(Math.round(v)))
 };
 const ECO_UNIT = {
   income: 'US dollars a year', ppp: 'dollars a year at local prices', gdp: 'made in a year', growth: 'change in a year', prices: 'rise in a year', cost: 'of US prices', lend: 'a year', fx: 'against the dollar in a year',
   jobs: 'of the workforce', gini: 'Gini index, 0 to 100', trade: 'of the economy', account: 'of the economy', invest: 'of the economy', remit: 'of the economy', reserves: 'of imports covered', saving: 'of income', credit: 'of the economy', tax: 'of the economy',
   people: 'people', popgrow: 'change in a year', dense: 'of land', life: 'years', births: 'children per woman', old: 'of all people', urban: 'of all people', women: 'of women aged 15 and over',
   child: 'deaths for 1,000 births', doctors: 'for every 1,000 people', health: 'of the economy', school: 'of the economy', water: 'of all people', power: 'of all people', net: 'of all people',
-  carbon: 'tonnes a person a year', renew: 'of energy used', forest: 'of the land', air: 'micrograms per cubic metre'
+  carbon: 'tonnes a person a year', renew: 'of energy used', forest: 'of the land', air: 'micrograms per cubic metre',
+  military: 'of the economy', research: 'of the economy', govt: 'of the economy', exports: 'of the economy', hightech: 'of manufactured exports', rents: 'of the economy', industry: 'of the economy', farming: 'of the economy', services: 'of the economy',
+  mobile: 'lines per 100 people', protected: 'of the land', homicide: 'a year per 100,000 people'
 };
 /* every country's figure for one measure, highest first, with the places a reader asks about: the middle one, and the ends of the middle half */
 function ecoSpread(fig) {
@@ -229,12 +236,12 @@ const ECO_FOOT = '<p class="muted fin-foot">Under each figure is the country’s
 /* its money, for the head of its card in Finance mode */
 function ecoProfile(cc, name) {
   const rows = ecoTable(cc, FIN_VIEWS, 'data-fin-view');
-  return rows ? '<h3 class="fin-h">' + esc(name) + ': the economy in full</h3><table class="tbl fin-tbl"><tbody>' + rows + '</tbody></table>' + ECO_FOOT : '';
+  return rows ? trendSlot(cc) + '<h3 class="fin-h">' + esc(name) + ': the economy in full</h3><table class="tbl fin-tbl"><tbody>' + rows + '</tbody></table>' + ECO_FOOT : '';
 }
 /* and the rest: its people, how they live, and its share of the planet's load, folded away at the foot of its ordinary card */
 function worldProfile(cc, name) {
   const rows = ecoTable(cc, WORLD_VIEWS, 'data-view'), n = rows.split('<tr>').length - 1;
-  return rows ? '<details class="fold"><summary><span><b>' + esc(name) + ' in numbers</b><small>' + n + ' measures of its people, how they live, and the planet</small></span><i></i></summary><table class="tbl fin-tbl"><tbody>' + rows + '</tbody></table>' + ECO_FOOT + '</details>' : '';
+  return rows ? trendSlot(cc) + '<details class="fold"><summary><span><b>' + esc(name) + ' in numbers</b><small>' + n + ' measures of its people, how they live, and the planet</small></span><i></i></summary><table class="tbl fin-tbl"><tbody>' + rows + '</tbody></table>' + ECO_FOOT + '</details>' : '';
 }
 /* In Finance mode a place's card leads with its country's sheet. The country is read off the map held in this page, so it needs no lookup and is there with nothing in reach. */
 function ecoSheet(it) { const c = landAt(it.lat, it.lon); return c ? ecoProfile(c.code, c.name) : ''; }
@@ -557,7 +564,7 @@ function finHead(which) {
     '<span class="fin-btns"><button class="icon-btn" data-fin="sound" aria-pressed="' + sound + '" aria-label="Music" title="Music on or off"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2h2.3L8 3.6v8.8L4.8 9.8H2.5z"/>' + (sound ? '<path d="M10.4 6a2.9 2.9 0 0 1 0 4M12.2 4.3a5.3 5.3 0 0 1 0 7.4"/>' : '<path d="M10.6 6.4l3 3.2M13.6 6.4l-3 3.2"/>') + '</svg></button>' +
     '<button class="icon-btn" data-fin="off" aria-label="Leave Finance mode" title="Leave Finance mode (Esc)">' + FIN_X + '</button></span></div>';
 }
-/* the eighteen maps, by what they are about */
+/* the maps, by what they are about */
 const finMenu = () => '<div class="fin-menu">' + FIN_GROUPS.map(g => '<div><em>' + g + '</em><span>' + FIN_VIEWS.filter(v => v.grp === g).map(v => '<button class="fin-chip" data-fin-view="' + v.id + '" aria-pressed="' + (v.id === over.want) + '">' + v.short + '</button>').join('') + '</span></div>').join('') + '</div>';
 /* the chosen measure: the typical country, the middle half, where every country falls along the map's scale, and the five at each end */
 function finMeasure(def) {
@@ -675,7 +682,7 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Escape' && finance.on && !selected) setFinance(false);
 });
 $('#tab-guide').insertAdjacentHTML('beforeend', '<h3>Finance mode</h3><ul class="how">' +
-  '<li><b>Finance mode</b> (the switch marked Live and Finance<span class="desk">, or the <kbd>G</kbd> key</span>) turns the globe into a map of the world’s money: every country coloured by any of eighteen measures, from income, growth and inflation to interest rates, reserves and inequality, with the stock exchanges marked and lit while they trade. It has music of its own; the speaker button in its panel turns that off. Live on the same switch brings the ordinary globe back.</li>' +
+  '<li><b>Finance mode</b> (the switch marked Live and Finance<span class="desk">, or the <kbd>G</kbd> key</span>) turns the globe into a map of the world’s money: every country coloured by any of twenty-seven measures, from income, growth and inflation to interest rates, reserves and inequality, with the stock exchanges marked and lit while they trade. It has music of its own; the speaker button in its panel turns that off. Live on the same switch brings the ordinary globe back.</li>' +
   '<li>The same maps are in the Layers tab under Map, beside the NASA views, and <b>Stock exchanges</b> is a layer of its own.</li>' +
   '<li>Figures for countries are the World Bank’s; exchange rates are central banks’ daily reference rates. An exchange shows as open by its regular hours, so a public holiday will not show.</li></ul>' +
   '<h3>Countries in numbers</h3><ul class="how">' +
