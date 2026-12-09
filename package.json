@@ -1,0 +1,50 @@
+{
+  "name": "farsight",
+  "version": "1.0.0",
+  "description": "Open-source intelligence for the whole planet: a live 3D globe of earthquakes, storms, wildfires, satellites, power and undersea cables, with the world's economy, markets and currencies mapped country by country. Built entirely on open public data.",
+  "homepage": "https://tryfarsight.space/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jyotirdev/farsight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jyotirdev/farsight/issues"
+  },
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.js && node --check .build/app.check.js",
+    "data": "python3 tools/make-data.py && python3 tools/make-energy.py && python3 tools/make-airports.py && python3 tools/make-stars.py && python3 tools/make-world.py && python3 tools/make-economy.py",
+    "serve": "python3 -m http.server 8080",
+    "shots": "node tests/smoke.js ok readme && python3 tools/readme-shots.py",
+    "test": "node tests/tones.js && node tests/smoke.js ok quake && node tests/smoke.js ok sky && node tests/smoke.js ok skip && node tests/smoke.js offline boot"
+  },
+  "devDependencies": {
+    "hls.js": "1.5.20",
+    "playwright": "^1.63.0",
+    "satellite.js": "5.0.0",
+    "sharp": "^0.35.4",
+    "three": "0.128.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "keywords": [
+    "osint",
+    "globe",
+    "3d",
+    "threejs",
+    "webgl",
+    "earthquakes",
+    "satellites",
+    "space-weather",
+    "wildfires",
+    "weather",
+    "open-data",
+    "data-visualization",
+    "finance",
+    "economics",
+    "markets",
+    "single-file",
+    "no-backend"
+  ]
+}

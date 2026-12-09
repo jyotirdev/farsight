@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; media-src https: http: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FarSight: open-source intelligence for the whole planet</title>
+<meta name="description" content="FarSight is open-source intelligence for the whole planet: earthquakes, storms, fires, satellites, nuclear sites, undersea cables and live cameras, all from public data.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="FarSight">
+<meta property="og:description" content="Open-source intelligence for the whole planet: what is happening on it right now, and where its economies, markets and currencies stand.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23000'/%3E%3Cg transform='translate(6.7 6.7) scale(.72)' fill='none'%3E%3Ccircle cx='24' cy='24' r='12' stroke='%23f5f5f7' stroke-width='4'/%3E%3Cpath d='M24 2.5V7M24 41v4.5M2.5 24H7M41 24h4.5' stroke='%23f5f5f7' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='3.6' fill='%23ff9f0a'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://earthquake.usgs.gov" crossorigin>
+<link rel="preconnect" href="https://eonet.gsfc.nasa.gov" crossorigin>
+<link rel="preconnect" href="https://celestrak.org" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://services.swpc.noaa.gov" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<!-- the name, drawn once and used wherever it appears: the outlines of Unbounded Black (SIL Open Font License 1.1), so there is no font to wait for -->
+<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="fwm" viewBox="0 0 811.8 100" overflow="visible"><path transform="scale(0.14045) translate(-74 700)" d="M74 0V-688H770V-517H321V-401H714V-230H321V0ZM869.0 0V-688H1116.0V0ZM1252.0 0V-688H1467.0L1807.0 -401Q1813.0 -396 1824.0 -386.0Q1835.0 -376 1847.0 -365.0Q1859.0 -354 1869.0 -345H1879.0Q1879.0 -359 1879.0 -382.5Q1879.0 -406 1879.0 -428V-688H2111.0V0H1898.0L1575.0 -271Q1554.0 -288 1530.5 -309.0Q1507.0 -330 1493.0 -343H1484.0Q1484.0 -329 1484.0 -303.5Q1484.0 -278 1484.0 -252V0ZM2181.0 0 2514.0 -688H2786.0L3119.0 0H2854.0L2813.0 -91H2476.0L2436.0 0ZM2551.0 -262H2738.0L2690.0 -378Q2687.0 -386 2682.0 -399.5Q2677.0 -413 2671.0 -430.0Q2665.0 -447 2659.5 -464.0Q2654.0 -481 2649.0 -495H2642.0Q2636.0 -478 2628.0 -456.0Q2620.0 -434 2612.5 -413.0Q2605.0 -392 2599.0 -378ZM3189.0 0V-688H3404.0L3744.0 -401Q3750.0 -396 3761.0 -386.0Q3772.0 -376 3784.0 -365.0Q3796.0 -354 3806.0 -345H3816.0Q3816.0 -359 3816.0 -382.5Q3816.0 -406 3816.0 -428V-688H4048.0V0H3835.0L3512.0 -271Q3491.0 -288 3467.5 -309.0Q3444.0 -330 3430.0 -343H3421.0Q3421.0 -329 3421.0 -303.5Q3421.0 -278 3421.0 -252V0ZM4597.0 12Q4448.0 12 4350.0 -28.5Q4252.0 -69 4203.5 -148.0Q4155.0 -227 4155.0 -344Q4155.0 -515 4268.0 -607.5Q4381.0 -700 4599.0 -700Q4719.0 -700 4810.0 -662.5Q4901.0 -625 4952.5 -558.5Q5004.0 -492 5004.0 -405H4764.0Q4764.0 -441 4743.0 -469.0Q4722.0 -497 4684.0 -513.0Q4646.0 -529 4595.0 -529Q4531.0 -529 4489.5 -506.0Q4448.0 -483 4428.5 -444.0Q4409.0 -405 4409.0 -357V-332Q4409.0 -286 4428.5 -246.5Q4448.0 -207 4488.0 -183.0Q4528.0 -159 4590.0 -159Q4647.0 -159 4687.5 -174.0Q4728.0 -189 4749.5 -216.0Q4771.0 -243 4771.0 -279H5004.0Q5004.0 -195 4955.5 -129.0Q4907.0 -63 4816.0 -25.5Q4725.0 12 4597.0 12ZM5111.0 0V-688H5846.0V-517H5359.0V-428H5779.0V-266H5359.0V-171H5854.0V0Z"/></symbol>
+<symbol id="wm" viewBox="0 0 930.9 100" overflow="visible"><path d="M0 98.3V1.7H97.8V25.7H34.7V42H89.9V66H34.7V98.3ZM92.6 98.3 139.3 1.7H177.5L224.3 98.3H187.1L181.3 85.5H134L128.4 98.3ZM144.5 61.5H170.8L164 45.2Q163.6 44.1 162.9 42.2Q162.2 40.3 161.4 37.9Q160.5 35.5 159.8 33.1Q159 30.8 158.3 28.8H157.3Q156.5 31.2 155.3 34.3Q154.2 37.4 153.2 40.3Q152.1 43.3 151.3 45.2ZM234.1 98.3V1.7H317.8Q328.7 1.7 335.9 6.2Q343.1 10.7 346.8 18Q350.4 25.3 350.4 33.7Q350.4 43.4 346.1 50.9Q341.9 58.4 333.6 62.9L352.7 98.3H313.5L298.9 68.1H268.8V98.3ZM268.8 44.1H305.6Q309.6 44.1 312.2 41.6Q314.9 39.2 314.9 34.8Q314.9 31.9 313.6 29.8Q312.4 27.8 310.3 26.8Q308.3 25.7 305.6 25.7H268.8ZM420.2 100Q407.7 100 396.9 98.5Q386.1 97.1 377.9 93.5Q369.8 89.9 365.2 83.5Q360.5 77.1 360.5 67.4Q360.5 67.1 360.5 66.6Q360.5 66.2 360.7 65.6H394.5Q394.4 66.2 394.4 66.6Q394.4 67.1 394.4 67.6Q394.4 71.8 397.2 74Q400 76.3 405.1 77Q410.1 77.8 416.7 77.8Q419.4 77.8 422.3 77.7Q425.1 77.7 427.9 77.3Q430.6 77 432.8 76.3Q435 75.6 436.3 74.4Q437.6 73.2 437.6 71.3Q437.6 68.8 434.5 67.4Q431.3 66 425.9 65.2Q420.5 64.5 413.8 63.8Q407.2 63.1 400 61.9Q392.8 60.8 386.2 58.8Q379.5 56.7 374.1 53.2Q368.7 49.7 365.5 44.2Q362.4 38.8 362.4 30.9Q362.4 22.5 366.8 16.6Q371.2 10.7 378.8 7Q386.4 3.4 396.2 1.7Q406 0 416.7 0Q427.7 0 437.3 1.6Q446.9 3.2 454.3 6.7Q461.7 10.3 465.9 15.9Q470.1 21.6 470.1 29.8V31.5H436.5V30.9Q436.5 28.1 434.7 25.9Q432.9 23.7 428.8 22.4Q424.7 21.1 418.1 21.1Q411.4 21.1 406.9 21.9Q402.4 22.8 400.2 24.2Q398 25.7 398 27.4Q398 29.9 401.2 31.3Q404.4 32.7 409.8 33.5Q415.2 34.3 421.8 35Q428.5 35.7 435.7 36.7Q442.8 37.8 449.5 39.7Q456.2 41.6 461.6 44.9Q467 48.3 470.2 53.5Q473.3 58.7 473.3 66.3Q473.3 78.2 466.4 85.7Q459.4 93.1 447.4 96.6Q435.4 100 420.2 100ZM487.1 98.3V1.7H521.8V98.3ZM595.6 100Q566.3 100 551.5 87.6Q536.8 75.3 536.8 50Q536.8 33.4 544.6 22.3Q552.4 11.2 567.1 5.6Q581.9 0 602.7 0Q615 0 625.9 2.3Q636.8 4.6 645.2 9.2Q653.5 13.8 658.2 20.6Q662.9 27.5 662.9 36.7H629.2Q629.2 33.7 627.2 31.3Q625.3 28.9 621.8 27.3Q618.3 25.7 613.8 24.9Q609.3 24 604.2 24Q596.2 24 590.2 25.6Q584.3 27.2 580.3 30.4Q576.3 33.6 574.3 38.1Q572.3 42.6 572.3 48.3V51.7Q572.3 60 575.6 65.4Q578.9 70.8 585.5 73.4Q592.1 76 602.1 76Q609.3 76 615.4 74.7Q621.6 73.5 625.4 70.9Q629.1 68.3 629.1 64.6V64H599.7V44.4H663.1V98.3H643.4L640.3 87.6Q634.7 91.7 627.9 94.5Q621.2 97.3 613.2 98.7Q605.2 100 595.6 100ZM681.3 98.3V1.7H716V36H767.6V1.7H802.2V98.3H767.6V62.5H716V98.3ZM855.2 98.3V28.2H814.2V1.7H930.9V28.2H889.9V98.3Z"/></symbol></svg>
+<div id="app" class="booting">
+  <canvas id="gl" aria-label="Globe showing live earthquakes, weather, satellites and news"></canvas>
+
+  <div id="overlay">
+    <div id="labels"></div>
+    <div class="reticle" id="reticle" data-off>
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="17" cy="17" r="12.5" opacity=".9"/><path d="M17 1v6M17 27v6M1 17h6M27 17h6" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="tour-ring" id="tour-ring" data-off><i></i><i></i><i></i></div>
+    <div class="tip" id="tip" data-off></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark" width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="12" stroke="#f5f5f7" stroke-width="4"/><path d="M24 2.5V7M24 41v4.5M2.5 24H7M41 24h4.5" stroke="#f5f5f7" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3.6" fill="#ff9f0a"/></svg>
+      <h1 class="wordmark"><span class="vh">FarSight</span><svg viewBox="0 0 930.9 100" aria-hidden="true"><use href="#wm"/></svg></h1>
+      <div class="mode" id="mode" role="group" aria-label="What the globe shows"><button data-fin="off" aria-pressed="true" title="The live planet: everything happening right now"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><ellipse cx="8" cy="8" rx="2.5" ry="5.8"/><path d="M2.2 8h11.6"/></svg>Live</button><button id="fin-go" data-fin="on" aria-pressed="false" title="Finance: the globe as a map of the world’s money (G)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l3.6-4 2.6 2.4L14 4.5"/><path d="M10.2 4.5H14v3.8"/></svg>Finance</button></div>
+    </div>
+    <div class="search glass" id="search">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="4.2"/><path d="M9.2 9.2 12.5 12.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search a place, satellite or radio station" autocomplete="off" spellcheck="false" aria-label="Search any place" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <i class="spin" aria-hidden="true"></i><kbd>/</kbd>
+      <div class="search-results glass" id="search-results" role="listbox" hidden></div>
+    </div>
+    <button class="clock" id="clock" aria-pressed="false"><span id="clock-date"></span><span class="mono" id="clock-time"></span></button>
+  </header>
+
+  <aside class="dock glass" id="dock" aria-label="Layers, events, news and sources">
+    <div class="tabs seg" role="tablist">
+      <button role="tab" data-tab="now">Now</button>
+      <button role="tab" data-tab="layers">Layers</button>
+      <button role="tab" data-tab="latest">Latest</button>
+      <button role="tab" data-tab="news">News</button>
+      <button role="tab" data-tab="guide">Guide</button>
+      <button role="tab" data-tab="sources">Sources</button>
+    </div>
+    <div class="tabpanel" id="tab-now" role="tabpanel" hidden></div>
+    <div class="tabpanel scroll" id="tab-layers" role="tabpanel"></div>
+    <div class="tabpanel scroll" id="tab-latest" role="tabpanel" hidden></div>
+    <div class="tabpanel scroll" id="tab-news" role="tabpanel" hidden></div>
+    <div class="tabpanel scroll" id="tab-guide" role="tabpanel" hidden></div>
+    <div class="tabpanel scroll" id="tab-sources" role="tabpanel" hidden></div>
+  </aside>
+
+  <aside class="inspector glass" id="inspector" aria-label="Details">
+    <div id="summary"></div>
+    <div id="detail" hidden></div>
+  </aside>
+
+  <div class="glass player" id="player" data-state="idle" hidden>
+    <button class="icon-btn play" id="pl-toggle" aria-label="Pause">
+      <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="1" fill="currentColor"/><rect x="8.3" y="2" width="3.2" height="10" rx="1" fill="currentColor"/></svg>
+      <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1L4.400 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+      <i class="spin dark"></i>
+    </button>
+    <button class="pl-info" id="pl-open" title="Show this station on the globe">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="pl-text"><b id="pl-title"></b><small id="pl-state"></small></span>
+    </button>
+    <input type="range" id="pl-vol" min="0" max="1" step="0.02" aria-label="Volume">
+    <button class="icon-btn" id="pl-scan" aria-pressed="false" aria-label="Scan: hop to a new station every 24 seconds" title="Scan: hop to a new station every 24 seconds"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3.2 11.6a6.2 6.2 0 0 1 0-7.2M12.8 4.400a6.200 6.200 0 0 1 0 7.200M5.400 9.900a3.300 3.300 0 0 1 0-3.800M10.600 6.100a3.300 3.300 0 0 1 0 3.800"/><circle cx="8" cy="8" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+    <button class="icon-btn" id="pl-shuffle" aria-label="Tune to a random station" title="Tune to a random station"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5h2.8c1.6 0 2.4.8 3.3 2.2l.8 1.6c.9 1.400 1.700 2.200 3.300 2.200h2.800M12.5 2.500l2 2-2 2M12.5 8.500l2 2-2 2M1.5 10.500h2.800c.8 0 1.400-.2 1.900-.6M9.800 5.100c.5-.4 1.100-.6 1.900-.6h2.800"/></svg></button>
+    <button class="icon-btn" id="pl-close" aria-label="Stop the radio" title="Stop the radio"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  </div>
+
+  <div class="glass viewctl" role="group" aria-label="View">
+    <button class="icon-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out (-)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8h9"/></svg></button>
+    <button class="icon-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+    <span class="sep"></span>
+    <button class="icon-btn" id="view-me" aria-label="Go to my area" title="Go to my area, roughly, from your internet connection"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.5 2.5 2.8 7.1l4.4 1.7 1.7 4.4z"/></svg><i class="spin"></i></button>
+    <button class="icon-btn" id="view-reset" aria-label="Reset view" title="Reset view (R)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.4 2.6v2.9h2.9"/></svg></button>
+    <button class="icon-btn" id="view-orbits" aria-label="Zoom out to see every orbit" title="Zoom out to see every orbit (O)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="2.2"/><ellipse cx="8" cy="8" rx="7" ry="3.2" transform="rotate(-28 8 8)"/></svg></button>
+    <button class="icon-btn" id="view-spin" aria-label="Spin the globe" title="Spin the globe (S)" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="5.6"/><ellipse cx="8" cy="8" rx="2.4" ry="5.6"/></svg></button>
+    <span class="sep"></span>
+    <button class="icon-btn" id="view-link" data-do="link" aria-label="Copy a link to this view" title="Copy a link to this view (L)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.9 9.1a2.5 2.5 0 0 0 3.5 0l2.1-2.1a2.5 2.5 0 0 0-3.5-3.5l-.8.8"/><path d="M9.1 6.9a2.5 2.5 0 0 0-3.5 0L3.5 9a2.5 2.5 0 0 0 3.5 3.5l.8-.8"/></svg></button>
+    <button class="icon-btn" id="view-shot" data-do="shot" aria-label="Save a picture of the globe" title="Save a picture of the globe (P)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 5.4h2.3l1-1.6h4.8l1 1.6h2.3v7.1H2.3z"/><circle cx="8" cy="8.8" r="2.2"/></svg></button>
+    <button class="icon-btn" id="view-cinema" data-do="cinema" aria-label="Hide the panels" title="Hide the panels (C)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V3.5H5M11 3.5h2.5V6M13.5 10v2.5H11M5 12.5H2.5V10"/></svg></button>
+    <span class="sep"></span>
+    <button class="icon-btn tour-go" id="dock-tour" data-act="tour" aria-label="Take the live tour" title="Take the live tour (T)"><span class="tour-disc" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.23 7.28A1.2 1.2 0 0 1 9.03 6.24L13.74 8.96A1.2 1.2 0 0 1 13.74 11.04L9.03 13.76A1.2 1.2 0 0 1 7.23 12.72Z" fill="currentColor"/></svg></span></button>
+  </div>
+
+  <div class="mode mode-pill glass" role="group" aria-label="What the globe shows"><button data-fin="off" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><ellipse cx="8" cy="8" rx="2.5" ry="5.8"/><path d="M2.2 8h11.6"/></svg>Live</button><button data-fin="on" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l3.6-4 2.6 2.4L14 4.5"/><path d="M10.2 4.5H14v3.8"/></svg>Finance</button></div>
+  <button class="glass tour-pill" data-act="tour" aria-label="Take the live tour"><span class="tour-disc" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.23 7.28A1.2 1.2 0 0 1 9.03 6.24L13.74 8.96A1.2 1.2 0 0 1 13.74 11.04L9.03 13.76A1.2 1.2 0 0 1 7.23 12.72Z" fill="currentColor"/></svg></span>Tour</button>
+
+  <div class="glass legend" id="legend" hidden></div>
+
+  <div class="banner" id="banner" hidden></div>
+  <div id="netbar" aria-hidden="true"></div>
+
+  <div class="tour-burst" id="tour-burst" aria-hidden="true"><i></i><i></i></div>
+  <div class="tour" id="tour" role="region" aria-label="Live tour" hidden>
+    <div class="tour-shade"></div>
+    <div class="tour-sweep" aria-hidden="true"><i id="tour-sweep"></i></div>
+    <header class="tour-top">
+      <svg class="mark" width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="12" stroke="#f5f5f7" stroke-width="4"/><path d="M24 2.5V7M24 41v4.5M2.5 24H7M41 24h4.5" stroke="#f5f5f7" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3.6" fill="#ff9f0a"/></svg>
+      <b class="wordmark"><span class="vh">FarSight</span><svg viewBox="0 0 930.9 100" aria-hidden="true"><use href="#wm"/></svg></b>
+      <span class="tour-state" aria-hidden="true"></span>
+      <dl class="tour-tele" aria-label="Where the camera is">
+        <div><dt>Altitude</dt><dd id="tt-alt"></dd></div>
+        <div class="tt-over"><dt>Over</dt><dd id="tt-pos"></dd></div>
+        <div><dt>Flown</dt><dd id="tt-km"></dd></div>
+        <div><dt>UTC</dt><dd id="tour-clock"></dd></div>
+      </dl>
+    </header>
+    <aside class="tour-side" aria-label="Everything on the globe, what is near this event, and what comes next">
+      <section><h3>Happening now</h3><ul class="tour-cats" id="tour-cats"></ul></section>
+      <section id="tour-near-box"><h3>Near this event</h3><ul class="tour-rows" id="tour-near"></ul></section>
+      <section><h3>Up next</h3><ol class="tour-rows" id="tour-queue"></ol></section>
+    </aside>
+    <article class="tour-cap" aria-live="polite">
+      <p class="tour-kick" id="tour-kick"></p>
+      <h2 id="tour-title"></h2>
+      <p class="tour-text" id="tour-text"></p>
+      <dl class="tour-facts" id="tour-facts"></dl>
+      <p class="tour-place" id="tour-place"></p>
+    </article>
+    <div class="tour-prog"><ol class="tour-dots" id="tour-dots"></ol><span class="mono" id="tour-count"></span></div>
+    <div class="glass tour-ctl" role="group" aria-label="Tour controls">
+      <button class="icon-btn" id="tour-prev" aria-label="Previous stop" title="Previous stop (left arrow)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button class="icon-btn" id="tour-play" data-state="playing" aria-label="Pause the tour"><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3.2" width="2.6" height="9.6" rx=".8"/><rect x="9.4" y="3.2" width="2.6" height="9.6" rx=".8"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.6v8.8a.6.6 0 0 0 .92.5l6.7-4.4a.6.6 0 0 0 0-1L4.92 2.1A.6.6 0 0 0 4 2.6z"/></svg></button>
+      <button class="icon-btn" id="tour-next" aria-label="Next stop" title="Next stop (right arrow)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <span class="sep"></span>
+      <button class="tour-pace" id="tour-pace" aria-label="Change the pace of the tour"></button>
+      <button class="icon-btn" id="tour-music" data-state="off" aria-pressed="false" aria-label="Turn the music on"><svg class="i-on" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2h2.300L8 3.500v9L4.800 9.800H2.500z"/><path d="M10.600 5.800a3.200 3.200 0 0 1 0 4.400M12.500 4a5.700 5.700 0 0 1 0 8"/></svg><svg class="i-off" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2h2.300L8 3.500v9L4.800 9.800H2.500z"/><path d="M10.800 6.300l3.200 3.400M14 6.300l-3.200 3.400"/></svg></button>
+      <button class="icon-btn" id="tour-full" aria-label="Fill the screen" title="Fill the screen (F)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+      <button class="icon-btn" id="tour-exit" aria-label="End the tour" title="End the tour (Esc)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+    </div>
+  </div>
+
+  <div class="boot" id="boot" role="dialog" aria-label="Loading FarSight">
+    <div class="bt-mark" id="bt-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="12" stroke="#f5f5f7" stroke-width="4"/><circle cx="24" cy="24" r="3.6" fill="#ff9f0a"/></svg><svg viewBox="0 0 48 48" fill="none"><path d="M24 2.5V7M24 41v4.5M2.5 24H7M41 24h4.5" stroke="#f5f5f7" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <i class="bt-halo" id="bt-halo" aria-hidden="true"></i>
+    <div class="bt-stage" aria-hidden="true">
+      <div class="bt-word" id="bt-word">
+        <svg class="bt-line" viewBox="-2 -2 934.9 104"><use href="#wm" width="930.9" height="100"/></svg>
+        <div class="bt-rise" id="bt-rise"><div class="bt-still">
+          <svg viewBox="-2 -2 934.9 104"><defs>
+            <linearGradient id="bt-metal" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#f0f3f9"/><stop offset=".56" stop-color="#ccd4e1"/><stop offset=".8" stop-color="#9ea9bc"/><stop offset="1" stop-color="#737e92"/></linearGradient>
+            <linearGradient id="bt-rim" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#dfe8ff" stop-opacity=".4"/></linearGradient>
+            <linearGradient id="bt-low" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#eaf2ff" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          </defs><use href="#wm" width="930.9" height="100" fill="url(#bt-metal)" stroke="url(#bt-rim)" stroke-width=".7" stroke-linejoin="round"/></svg>
+          <svg class="bt-edge" viewBox="-2 -2 934.9 104"><use href="#wm" width="930.9" height="100" fill="none" stroke="url(#bt-low)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <div class="bt-ink" id="bt-ink"><i class="bt-sheen" id="bt-sheen"></i></div>
+        </div></div>
+        <div class="bt-rise bt-front" id="bt-front"><div class="bt-still"><svg viewBox="-2 -2 934.9 104"><use href="#wm" width="930.9" height="100" fill="#fff"/></svg></div></div>
+      </div>
+    </div>
+    <div class="bt-head" aria-hidden="true"><p class="bt-tag">Open-source intelligence for the whole planet</p><p class="bt-count mono" id="bo-pct">0%</p><div class="bt-ticks" id="bo-ticks"></div></div>
+    <p class="boot-corner bl" aria-hidden="true"><i></i><span id="bo-phase">Forming the continents</span><b class="mono" id="bo-time">0:00</b></p>
+    <p class="boot-corner br"><button class="bt-more" id="bo-more" type="button" aria-expanded="false" aria-controls="bo-panel">Details<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5 8 6.5"/></svg></button><span aria-hidden="true"><span class="mono" id="bo-count">0 of 0</span> feeds in</span><span class="more" aria-hidden="true"><span class="mono" id="bo-things">0</span> things on the globe</span></p>
+    <section class="bt-panel glass" id="bo-panel" aria-labelledby="bo-panel-h" inert>
+      <button class="bt-close" id="bo-close" type="button" aria-label="Close the details"></button>
+      <h2 class="bt-ph"><span id="bo-panel-h">What is loading</span><span class="bt-sum" id="bo-sum"></span></h2>
+      <ul class="bt-feeds scroll" id="bo-feeds"></ul>
+    </section>
+    <div class="boot-foot">
+      <p class="vh" id="boot-now" aria-live="polite">Starting…</p>
+      <button class="btn" id="boot-go">Skip and start exploring</button>
+    </div>
+  </div>
+
+  <aside class="dock glass fin" id="fin" aria-label="Finance" hidden></aside>
+  <aside class="glass fin fin2" id="fin2" aria-label="Markets and money" hidden></aside>
+  <div class="fin-tape" id="fin-tape" aria-hidden="true" hidden></div>
+  <div class="fin-intro" id="fin-intro" aria-hidden="true" hidden>
+    <i class="fin-bloom"></i><i class="fin-bar top"></i><i class="fin-bar bottom"></i>
+    <div class="fin-title"><div class="fin-word"><svg class="fin-line" viewBox="-2 -2 815.8 104"><use href="#fwm" width="811.8" height="100"/></svg><div class="fin-ink" id="fin-ink"><span></span><span class="fin-sheen"></span></div></div><span class="fin-rule"><span></span></span><small>The world’s money, as it stands today</small></div>
+    <div class="fin-counts"><div><b>0</b><i>economies</i></div><div><b>0</b><i>stock exchanges</i></div><div><b>0</b><i>currencies</i></div></div>
+  </div>
+  <div class="cine" id="cine" aria-hidden="true">
+    <div class="cine-cap"><svg class="cine-mark" viewBox="0 0 930.9 100"><use href="#wm"/></svg><span class="mono" id="cine-time"></span><span id="cine-what"></span></div>
+    <div class="cine-ctl glass"><button class="btn" data-do="link">Copy link</button><button class="btn" data-do="shot">Save picture</button><button class="btn" data-do="full">Full screen</button><button class="btn" data-do="cinema">Show the panels <kbd>Esc</kbd></button></div>
+  </div>
+  <button class="sheet-grab" id="sheet-grab" aria-label="Make this panel taller" aria-expanded="false"><i aria-hidden="true"></i></button>
+  <div class="toast glass" id="toast" role="status" aria-live="polite" data-off></div>
+  <div class="cue" id="cue" aria-hidden="true" data-off></div>
+
+  <footer class="statusbar">
+    <button id="src-summary" title="Show every data source"></button>
+    <div class="mini" id="boot-mini" hidden></div>
+    <div class="cursor mono" id="cursor"></div>
+    <div class="help">Drag to turn, scroll to zoom, click a marker or any place</div>
+  </footer>
+  <audio id="radio" preload="none"></audio>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script>
+(function () {
+'use strict';
+/*__JS__*/
+})();
+</script>
+</body>
+</html>
