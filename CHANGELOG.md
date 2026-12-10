@@ -2,7 +2,7 @@
 
 Notable changes to FarSight. Dates are UTC.
 
-## 1.0.0 (2026-12-09)
+## 1.0.0 (2026-12-10)
 
 The first release.
 
